@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "969800132450",
+    "project_id": "dishcovery-e02e8",
+    "storage_bucket": "dishcovery-e02e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:969800132450:android:ded0d538b807663a8aee3b",
+        "android_client_info": {
+          "package_name": "com.example.dishcovery"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKKs2raZz1rNxB_Dp8ddgJ2AWRWPJCstU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
