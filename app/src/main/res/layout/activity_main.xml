@@ -38,6 +38,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:focusable="true"
+            android:onClick="onCategory1Clicked"
             android:layout_margin="4dp">
 
             <LinearLayout
@@ -69,7 +72,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
-            android:layout_margin="4dp">
+            android:layout_margin="4dp"
+            android:onClick="onCategory2Clicked">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -82,6 +86,7 @@
                     android:id="@+id/imgCat2"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/korean" />
 
                 <TextView
@@ -100,7 +105,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
-            android:layout_margin="4dp">
+            android:layout_margin="4dp"
+            android:onClick="onCategory3Clicked">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -131,7 +137,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
-            android:layout_margin="4dp">
+            android:layout_margin="4dp"
+            android:onClick="onCategory4Clicked">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -144,6 +151,7 @@
                     android:id="@+id/imgCat4"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
+                    android:scaleType="center"
                     android:src="@drawable/india"/>
 
                 <TextView
@@ -162,7 +170,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
-            android:layout_margin="4dp">
+            android:layout_margin="4dp"
+            android:onClick="onCategory5Clicked">
 
             <LinearLayout
                 android:layout_width="match_parent"
