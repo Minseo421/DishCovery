@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/light_orange"
     tools:context=".MainActivity">
 
     <ImageView
@@ -40,6 +41,7 @@
             android:paddingEnd="12dp"
             android:iconifiedByDefault="false"
             android:queryHint="Search"
+            android:queryBackground="@null"
             android:textColor="@color/black"
             android:inputType="text"
             android:textSize="14sp"/>
@@ -74,14 +76,14 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardCat1"
+            android:id="@+id/cardItalian"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:focusable="true"
-            android:onClick="onCategory1Clicked"
+            android:clickable="true"
             android:layout_margin="4dp">
 
             <LinearLayout
@@ -108,13 +110,14 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardCat2"
+            android:id="@+id/cardKorean"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
-            android:onClick="onCategory2Clicked">
+            android:focusable="true"
+            android:clickable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -141,13 +144,14 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardCat3"
+            android:id="@+id/cardThai"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
-            android:onClick="onCategory3Clicked">
+            android:focusable="true"
+            android:clickable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -173,13 +177,14 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardCat4"
+            android:id="@+id/cardIndian"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
-            android:onClick="onCategory4Clicked">
+            android:focusable="true"
+            android:clickable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -206,13 +211,14 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardCat5"
+            android:id="@+id/cardDessert"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
-            android:onClick="onCategory5Clicked">
+            android:focusable="true"
+            android:clickable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
