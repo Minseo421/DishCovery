@@ -7,9 +7,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.view.View;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class MainActivity extends AppCompatActivity {
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -20,5 +21,28 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        // Get a Firestore instance
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
     }
+
+    public void onCategory1Clicked(View v) {
+
+    }
+
+    public void onCategory2Clicked(View v) {
+
+    }
+
+    public void onCategory3Clicked(View v) {
+
+    }
+
+    public void onCategory4Clicked(View v) {
+
+    }
+
+    public void onCategory5Clicked(View v) {
+
+    }
+
 }
