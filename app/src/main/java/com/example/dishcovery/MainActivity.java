@@ -26,7 +26,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void onCategory1Clicked(View v) {
-
+        //sdfasdf
     }
 
     public void onCategory2Clicked(View v) {
