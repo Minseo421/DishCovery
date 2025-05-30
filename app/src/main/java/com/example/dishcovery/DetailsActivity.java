@@ -22,7 +22,8 @@ public class DetailsActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        // Get a Firestore instance
+        // Get a Firestore instance /let me see
+
         FirebaseFirestore db = FirebaseFirestore.getInstance();
     }
 
