@@ -1,5 +1,6 @@
 package com.example.dishcovery;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -8,61 +9,67 @@ import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import android.view.View;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.ListAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 
+import android.view.View;
+import android.widget.Toast;
+
+import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityMainBinding;
+import com.example.dishcovery.models.Recipe;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
-
     private ActivityMainBinding binding;
-    private ViewHolder viewHolder;
-
-
-    class ViewHolder {
-        CardView italianCardView;
-        CardView koreanCardView;
-        CardView thaiCardView;
-        CardView indianCardView;
-        CardView dessertCardView;
-
-        public ViewHolder() {
-            italianCardView = findViewById(R.id.cardItalian);
-            koreanCardView = findViewById(R.id.cardKorean);
-            thaiCardView = findViewById(R.id.cardThai);
-            indianCardView = findViewById(R.id.cardIndian);
-            dessertCardView = findViewById(R.id.cardDessert);
-
-            italianCardView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    // Handle Italian card click
-                }
-            });
-
-        }
-
-    }
-
+    private RecipeAdaptor      adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
+        // 1) Edge-to-edge
+        EdgeToEdge.enable(this);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        viewHolder = new ViewHolder();
+        ViewCompat.setOnApplyWindowInsetsListener(
+                binding.main, (v, insets) -> {
+                    Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                    return insets;
+                });
 
-        // Get a Firestore instance
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        // 2) Wire up your category cards
+        binding.cardItalian .setOnClickListener(v -> onCategorySelected("Italian"));
+        binding.cardKorean  .setOnClickListener(v -> onCategorySelected("Korean"));
+        binding.cardThai    .setOnClickListener(v -> onCategorySelected("Thai"));
+        binding.cardIndian  .setOnClickListener(v -> onCategorySelected("Indian"));
+        binding.cardDessert .setOnClickListener(v -> onCategorySelected("Dessert"));
+
+        // 4) Dummy data to prove it works
+        List<Recipe> dummy = new ArrayList<>();
+        for (int i = 1; i <= 10; i++) {
+            dummy.add(new Recipe(
+                    "id"+i,
+                    "Dish " + i,
+                    "A yummy sample dish #" + i,
+                    Collections.singletonList("")  // placeholder imageUrl
+            ));
+        }
+        adapter = new RecipeAdaptor(dummy);
+
+        binding.rvTopPicks.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvTopPicks.setAdapter(adapter);
     }
 
+    private void onCategorySelected(String categoryName) {
+        // TODO: launch ListActivity with this category
+        Toast.makeText(this, "Category: " + categoryName, Toast.LENGTH_SHORT).show();
+    }
 }
