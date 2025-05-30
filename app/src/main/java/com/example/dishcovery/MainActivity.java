@@ -1,48 +1,76 @@
 package com.example.dishcovery;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.ListAdapter;
+import androidx.recyclerview.widget.RecyclerView;
+
 import android.view.View;
+import android.widget.Toast;
+
+import com.example.dishcovery.adaptors.RecipeAdaptor;
+import com.example.dishcovery.databinding.ActivityMainBinding;
+import com.example.dishcovery.models.Category;
+import com.example.dishcovery.models.Recipe;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
+    private ActivityMainBinding binding;
+    private RecipeAdaptor adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-        // Get a Firestore instance
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+                binding.main, (v, insets) -> {
+                    Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                    return insets;
+                });
+
+        /*
+        * FOLLOWING IS JUST DUMMY DATA FOR TESTING
+        * TODO: replace with firestore data
+        * */
+        List<Recipe> dummy = new ArrayList<>();
+        for (int i = 1; i <= 10; i++) {
+            dummy.add(new Recipe(
+                    "id"+i,
+                    "Dish " + i,
+                    "A yummy sample dish #" + i,
+                    Collections.singletonList("")  // placeholder imageUrl
+            ));
+        }
+        adapter = new RecipeAdaptor(dummy);
+
+        binding.rvTopPicks.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvTopPicks.setAdapter(adapter);
     }
 
-    public void onCategory1Clicked(View v) {
-
+    public void onCategoryClicked(View view) {
+        String categoryName = view.getTag().toString();
+        onCategorySelected(new Category(categoryName));
     }
 
-    public void onCategory2Clicked(View v) {
-
+    private void onCategorySelected(Category category) {
+        // TODO: launch ListActivity with this category
+        Toast.makeText(this, category.getName().toUpperCase(), Toast.LENGTH_SHORT).show();
     }
-
-    public void onCategory3Clicked(View v) {
-
-    }
-
-    public void onCategory4Clicked(View v) {
-
-    }
-
-    public void onCategory5Clicked(View v) {
-
-    }
-
 }
