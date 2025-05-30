@@ -18,6 +18,7 @@ import android.widget.Toast;
 
 import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityMainBinding;
+import com.example.dishcovery.models.Category;
 import com.example.dishcovery.models.Recipe;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -33,7 +34,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1) Edge-to-edge
         EdgeToEdge.enable(this);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -45,14 +45,10 @@ public class MainActivity extends AppCompatActivity {
                     return insets;
                 });
 
-        // 2) Wire up your category cards
-        binding.cardItalian .setOnClickListener(v -> onCategorySelected("Italian"));
-        binding.cardKorean  .setOnClickListener(v -> onCategorySelected("Korean"));
-        binding.cardThai    .setOnClickListener(v -> onCategorySelected("Thai"));
-        binding.cardIndian  .setOnClickListener(v -> onCategorySelected("Indian"));
-        binding.cardDessert .setOnClickListener(v -> onCategorySelected("Dessert"));
-
-        // 4) Dummy data to prove it works
+        /*
+        * FOLLOWING IS JUST DUMMY DATA FOR TESTING
+        * TODO: replace with firestore data
+        * */
         List<Recipe> dummy = new ArrayList<>();
         for (int i = 1; i <= 10; i++) {
             dummy.add(new Recipe(
@@ -68,8 +64,13 @@ public class MainActivity extends AppCompatActivity {
         binding.rvTopPicks.setAdapter(adapter);
     }
 
-    private void onCategorySelected(String categoryName) {
+    public void onCategoryClicked(View view) {
+        String categoryName = view.getTag().toString();
+        onCategorySelected(new Category(categoryName));
+    }
+
+    private void onCategorySelected(Category category) {
         // TODO: launch ListActivity with this category
-        Toast.makeText(this, "Category: " + categoryName, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, category.getName().toUpperCase(), Toast.LENGTH_SHORT).show();
     }
 }

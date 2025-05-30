@@ -83,7 +83,8 @@
             app:cardCornerRadius="8dp"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:focusable="true"
-            android:clickable="true"
+            android:onClick="onCategoryClicked"
+            android:tag="italian"
             android:layout_margin="4dp">
 
             <LinearLayout
@@ -117,7 +118,9 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:clickable="true">
+            android:onClick="onCategoryClicked"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:tag="korean">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -151,7 +154,9 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:clickable="true">
+            android:onClick="onCategoryClicked"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:tag="thai">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -184,7 +189,9 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:clickable="true">
+            android:onClick="onCategoryClicked"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:tag="indian">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -218,7 +225,9 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:clickable="true">
+            android:onClick="onCategoryClicked"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:tag="dessert">
 
             <LinearLayout
                 android:layout_width="match_parent"

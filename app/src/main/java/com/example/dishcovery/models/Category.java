@@ -2,17 +2,11 @@ package com.example.dishcovery.models;
 
 public class Category {
 
-    private final String id;
-    private final String name;
+    private  String name;
 
     // (optionally) private final String iconUrl;
-    public Category(String id, String name) {
-        this.id = id;
+    public Category(String name) {
         this.name = name;
-    }
-
-    public String getId() {
-        return id;
     }
 
     public String getName() {
