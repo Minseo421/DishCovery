@@ -27,7 +27,7 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
-    private RecipeAdaptor      adapter;
+    private RecipeAdaptor adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
