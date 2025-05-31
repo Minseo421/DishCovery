@@ -1,46 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFBEF">
+    android:background="@color/light_orange"
+    android:padding="12dp">
 
+    <!-- Recipe Title -->
+    <TextView
+        android:id="@+id/tvRecipeTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tteokbokki"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/holo_orange_light"
+        android:textAlignment="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Main Image with Rounded Corners -->
+    <ImageView
+        android:id="@+id/imgRecipe"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/tteokbokki"
+        android:contentDescription="Recipe image"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/rounded_image_shape"
+        android:clipToOutline="true"
+        android:outlineProvider="background"
+        android:elevation="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tvRecipeTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Ingredients Section with Rounded Orange Background -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/ingredientsBox"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:background="@drawable/rounded_orange_bg"
+        android:padding="16dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/imgRecipe"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Recipe Title -->
-        <TextView
-            android:id="@+id/tvRecipeTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tteokbokki"
-            android:textColor="#FFA726"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_gravity="center_horizontal"
-            android:paddingTop="8dp" />
-
-        <!-- Recipe Image -->
-        <ImageView
-            android:id="@+id/imgRecipe"
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/tteokbokki"
-            android:layout_marginTop="8dp" />
-        <!-- android:background="@drawable/rounded_image_bg"-->
-
-    <!-- Easy & Time -->
+        <!-- Header Row: "Ingredients" on left, servings info on right -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp">
+            android:gravity="space_between">
 
+            <TextView
+                android:id="@+id/tvIngredientsLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🧂 Ingredients"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/black"
+                android:layout_weight="1"/>
+
+            <TextView
+                android:id="@+id/tvServing"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="👤 (2 - 3 servings)"
+                android:textSize="14sp"
+                android:textColor="@android:color/holo_orange_dark" />
+        </LinearLayout>
+
+        <!-- Spacer -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+        <!-- Ingredients list in two columns: quantity and name -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Each row = quantity + ingredient name -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 2 cups" android:textSize="14sp" android:textColor="@android:color/black"/>
+                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Korean rice cakes" android:textSize="14sp" android:textColor="@android:color/black"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 1½ cups" android:textSize="14sp" android:textColor="@android:color/black"/>
+                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Fish cakes (optional)" android:textSize="14sp" android:textColor="@android:color/black"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 2½ cups" android:textSize="14sp" android:textColor="@android:color/black"/>
+                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Water or anchovy broth" android:textSize="14sp" android:textColor="@android:color/black"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 2 tbsp" android:textSize="14sp" android:textColor="@android:color/black"/>
+                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Gochujang (Korean red chili paste)" android:textSize="14sp" android:textColor="@android:color/black"/>
+            </LinearLayout>
+
+            <!-- Add more rows here as needed... -->
+        </LinearLayout>
     </LinearLayout>
-</ScrollView>
+
+    <!-- Instructions Title -->
+    <TextView
+        android:id="@+id/tvInstructionsLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Instructions"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/ingredientsBox"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <!-- Instructions Content -->
+    <TextView
+        android:id="@+id/tvInstructions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="1. Soak the rice cakes.\n2. Boil with sauce.\n3. Simmer and serve."
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvInstructionsLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
