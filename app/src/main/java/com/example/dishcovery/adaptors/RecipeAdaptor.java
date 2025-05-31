@@ -41,6 +41,13 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         holder.title.setText(r.getName());
         // Load image into holder.image…
         // You could update UI state here if you had more fields
+
+//        String name = r.getImageNames().get(0); // e.g. "butter_chicken_1"
+//        int id = holder.image.getContext()
+//                .getResources()
+//                .getIdentifier(name, "drawable", holder.image.getContext().getPackageName());
+//        holder.image.setImageResource(id);
+
     }
 
     @Override

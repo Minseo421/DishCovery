@@ -65,10 +65,15 @@ public class CategoryActivity extends AppCompatActivity {
         List<Recipe> dummyRecipes = new ArrayList<>();
         for (int i = 1; i <= 8; i++) {
             dummyRecipes.add(new Recipe(
-                    "dummyId" + i,
-                    categoryName + " Dish " + i,
-                    "A test recipe in category " + categoryName,
-                    Collections.singletonList("") // placeholder image URL
+                    "name"+i,
+                    "A yummy sample dish #" + i,
+                    Collections.singletonList(""),  // placeholder ingredients
+                    Collections.singletonList(""),  // placeholder steps
+                    Collections.singletonList(""),  // placeholder imageUrl
+                    "category"+i,
+                    "easy",
+                    30,
+                    i
             ));
         }
 
