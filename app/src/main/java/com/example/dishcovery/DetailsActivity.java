@@ -8,23 +8,34 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.dishcovery.adaptors.InstructionAdaptor;
+import com.example.dishcovery.models.InstructionStep;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DetailsActivity extends AppCompatActivity {
+    private RecyclerView rvInstructions;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-        // Get a Firestore instance /let me see
+        setContentView(R.layout.activity_details);
 
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        rvInstructions = findViewById(R.id.rvInstructions);
+        rvInstructions.setLayoutManager(new LinearLayoutManager(this));
+
+        List<InstructionStep> steps = new ArrayList<>();
+        steps.add(new InstructionStep(1, R.drawable.step1, "Soak the rice cakes in warm water for 10–15 minutes."));
+        steps.add(new InstructionStep(2, R.drawable.step2, "Add gochujang, soy sauce, sugar, and boil."));
+        steps.add(new InstructionStep(3, R.drawable.step3, "Add green onions and finish."));
+
+        InstructionAdaptor adapter = new InstructionAdaptor(steps);
+        rvInstructions.setAdapter(adapter);
     }
 
     public void onCategory1Clicked(View v) {
