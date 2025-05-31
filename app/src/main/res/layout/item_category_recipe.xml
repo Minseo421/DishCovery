@@ -63,7 +63,7 @@
                     android:layout_height="14dp"
                     android:layout_marginStart="4dp"
                     android:layout_marginEnd="3dp"
-                    android:src="@drawable/difficultyIcon"/>
+                    android:src="@drawable/difficulty_icon"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -89,7 +89,7 @@
                     android:layout_marginStart="4dp"
                     android:layout_marginEnd="3dp"
                     android:layout_marginTop="3dp"
-                    android:src="@drawable/timeIcon"/>
+                    android:src="@drawable/time_icon"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
