@@ -47,5 +47,58 @@
                 android:text="This is a description of the dish."
                 android:textSize="14sp" />
 
+            <LinearLayout
+                android:id="@+id/recipeDifficulty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_difficulty_bar"
+                android:layout_toEndOf="@+id/imgRecipe"
+                android:layout_alignBottom="@+id/imgRecipe"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="13dp">
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="3dp"
+                    android:src="@drawable/difficultyIcon"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="14sp"
+                    android:text="Difficulty"
+                    android:textColor="#FF9C22"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/recipeTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_difficulty_bar"
+                android:layout_toEndOf="@+id/recipeDifficulty"
+                android:layout_alignBottom="@+id/imgRecipe"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="13dp">
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_marginTop="3dp"
+                    android:src="@drawable/timeIcon"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="14sp"
+                    android:text="Time"
+                    android:textColor="#FF9C22"/>
+            </LinearLayout>
         </RelativeLayout>
+
+
 </androidx.cardview.widget.CardView>
