@@ -1,5 +1,7 @@
 package com.example.dishcovery;
 
+import android.app.Activity;
+import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -72,5 +74,16 @@ public class MainActivity extends AppCompatActivity {
     private void onCategorySelected(Category category) {
         // TODO: launch ListActivity with this category
         Toast.makeText(this, category.getName().toUpperCase(), Toast.LENGTH_SHORT).show();
+
+        // 1. Create an Intent to start ListActivity
+        Intent intent = new Intent(this, CategoryActivity.class);
+
+        // 2. Put the Category’s ID (or name) as an extra
+        //    For example, if Category has getId() (a String):
+        //intent.putExtra("categoryId", category.getId());
+        intent.putExtra("categoryName", category.getName());
+
+        // 3. Launch ListActivity
+        startActivity(intent);
     }
 }
