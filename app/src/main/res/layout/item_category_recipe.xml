@@ -18,7 +18,7 @@
             android:id="@+id/imgRecipe"
             android:layout_width="150dp"
             android:layout_height="150dp"
-            android:layout_alignParentLeft="true"
+            android:layout_alignParentStart="true"
             android:layout_alignParentTop="true"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_launcher_background" />
@@ -47,9 +47,5 @@
                 android:text="This is a description of the dish."
                 android:textSize="14sp" />
 
-
-
         </RelativeLayout>
-
-
 </androidx.cardview.widget.CardView>
