@@ -22,7 +22,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Main Image with Rounded Corners -->
+    <!-- Main Image -->
     <ImageView
         android:id="@+id/imgRecipe"
         android:layout_width="0dp"
@@ -39,7 +39,71 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Ingredients Section with Rounded Orange Background -->
+    <!-- Difficulty & Time Overlay -->
+    <LinearLayout
+        android:id="@+id/infoOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="@id/imgRecipe"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Difficulty -->
+        <LinearLayout
+            android:id="@+id/recipeDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_difficulty_bar"
+            android:layout_marginEnd="8dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="4dp"
+                android:src="@drawable/difficulty_icon"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Easy"
+                android:textSize="14sp"
+                android:textColor="#FF6600"/>
+        </LinearLayout>
+
+        <!-- Time -->
+        <LinearLayout
+            android:id="@+id/recipeTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_difficulty_bar"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="4dp"
+                android:src="@drawable/time_icon"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="40 mins"
+                android:textSize="14sp"
+                android:textColor="#FF6600"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Ingredients Section -->
     <LinearLayout
         android:id="@+id/ingredientsBox"
         android:layout_width="0dp"
@@ -52,13 +116,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Header Row -->
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical">
-
             <TextView
                 android:id="@+id/tvIngredientsLabel"
                 android:layout_width="0dp"
@@ -68,7 +131,6 @@
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@android:color/black" />
-
             <TextView
                 android:id="@+id/tvServing"
                 android:layout_width="wrap_content"
@@ -78,12 +140,11 @@
                 android:textColor="@android:color/holo_orange_dark" />
         </LinearLayout>
 
-        <!-- Spacer -->
         <View
             android:layout_width="match_parent"
             android:layout_height="8dp" />
 
-        <!-- Ingredients list -->
+        <!-- Ingredient List -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -108,11 +169,10 @@
                 <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 2 tbsp" android:textSize="14sp" android:textColor="@android:color/black"/>
                 <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Gochujang (Korean red chili paste)" android:textSize="14sp" android:textColor="@android:color/black"/>
             </LinearLayout>
-
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Instruction Title -->
+    <!-- Instructions Title -->
     <TextView
         android:id="@+id/tvInstructionsLabel"
         android:layout_width="wrap_content"
@@ -125,7 +185,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="16dp" />
 
-    <!-- RecyclerView to show instruction cards -->
+    <!-- Instructions List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvInstructions"
         android:layout_width="0dp"
@@ -137,7 +197,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/instruction_details" />
 
-    <!-- Include instruction_details.xml directly under the title -->
+    <!-- Individual Instructions -->
     <include
         android:id="@+id/instructionDetail1"
         layout="@layout/instruction_details"
