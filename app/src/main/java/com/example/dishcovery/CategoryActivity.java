@@ -29,8 +29,8 @@ public class CategoryActivity extends AppCompatActivity {
     public static final String EXTRA_CATEGORY_NAME = "categoryName";
 
     private RecipeAdaptor adapter;
-    private String             categoryId;
-    private String             categoryName;
+    private String categoryId;
+    private String categoryName;
     private com.example.dishcovery.databinding.ActivityCategoryBinding binding;
 
 
@@ -48,7 +48,6 @@ public class CategoryActivity extends AppCompatActivity {
                     v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                     return insets;
                 });
-        // 1) Read the Intent extras
         Intent intent = getIntent();
         //categoryId   = intent.getStringExtra(EXTRA_CATEGORY_ID);
         categoryName = intent.getStringExtra(EXTRA_CATEGORY_NAME);
@@ -62,7 +61,7 @@ public class CategoryActivity extends AppCompatActivity {
 
         binding.categoryLabel.setText(categoryName);
 
-        // 4) For now, populate the adapter with dummy recipes (so you see something)
+        //TODO SETUP REAL DATA THIS IS TEMPORARY
         List<Recipe> dummyRecipes = new ArrayList<>();
         for (int i = 1; i <= 8; i++) {
             dummyRecipes.add(new Recipe(
