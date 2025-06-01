@@ -277,7 +277,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        tools:listitem="@layout/item_top_pick"/>
+        tools:listitem="@layout/item_category_recipe"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 

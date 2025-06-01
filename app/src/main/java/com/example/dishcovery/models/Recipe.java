@@ -75,19 +75,11 @@ public class Recipe {
     public Timestamp getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Timestamp updatedAt) { this.updatedAt = updatedAt; }
 
-    public String getDifficulty() {
-        return difficulty;
-    }
+    public String getDifficulty() {return difficulty;}
 
-    public void setDifficulty(String difficulty) {
-        this.difficulty = difficulty;
-    }
+    public void setDifficulty(String difficulty) {this.difficulty = difficulty;}
 
-    public int getTime() {
-        return time;
-    }
+    public int getTime() {return time;}
 
-    public void setTime(int time) {
-        this.time = time;
-    }
+    public void setTime(int time) {this.time = time;}
 }

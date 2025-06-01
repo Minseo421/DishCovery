@@ -31,7 +31,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
         View view = LayoutInflater.from(context)
-                .inflate(R.layout.item_top_pick, parent, false);
+                .inflate(R.layout.item_category_recipe, parent, false);
         return new ViewHolder(view);
     }
 
@@ -39,15 +39,30 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     public void onBindViewHolder(@NonNull ViewHolder holder, int pos) {
         Recipe r = recipes.get(pos);
         holder.title.setText(r.getName());
-        // Load image into holder.image…
-        // You could update UI state here if you had more fields
 
-//        String name = r.getImageNames().get(0); // e.g. "butter_chicken_1"
-//        int id = holder.image.getContext()
-//                .getResources()
-//                .getIdentifier(name, "drawable", holder.image.getContext().getPackageName());
-//        holder.image.setImageResource(id);
+//        holder.difficultyText.setText(r.getDifficulty());
+//        holder.timeText.setText(r.getTime() + " mins");
 
+        String fullName = r.getImageNames().get(0); // e.g. "image_italian6a.jpg"
+
+        // Strip the file extension
+        String baseName = fullName;
+        int dotIndex = fullName.lastIndexOf('.');
+        if (dotIndex > 0) {
+            baseName = fullName.substring(0, dotIndex);
+        }
+
+        int drawableId = holder.image.getContext()
+                .getResources()
+                .getIdentifier(
+                        baseName,
+                        "drawable",
+                        holder.image.getContext().getPackageName()
+                );
+
+        if (drawableId != 0) {
+            holder.image.setImageResource(drawableId);
+        }
     }
 
     @Override
@@ -74,7 +89,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
             int position = getAdapterPosition();
             if (position != RecyclerView.NO_POSITION) {
                 Recipe clicked = recipes.get(position);
-                // e.g. show a toast or launch DetailsActivity
+
                 Toast.makeText(context,
                         "Clicked: " + clicked.getName(),
                         Toast.LENGTH_SHORT).show();

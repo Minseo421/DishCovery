@@ -19,6 +19,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
+import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityMainBinding;
 import com.example.dishcovery.models.Category;
@@ -33,7 +34,7 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private RecipeAdaptor adapter;
-    private FirebaseFirestore db;
+    private FirestoreAdaptor firestore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +50,8 @@ public class MainActivity extends AppCompatActivity {
                     v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                     return insets;
                 });
+
+        firestore = new FirestoreAdaptor();
 
         /*
         * FOLLOWING IS JUST DUMMY DATA FOR TESTING
@@ -68,12 +71,26 @@ public class MainActivity extends AppCompatActivity {
                     i
             ));
         }
-        adapter = new RecipeAdaptor(dummy);
+//        adapter = new RecipeAdaptor(dummy);
 
-        binding.rvTopPicks.setLayoutManager(new LinearLayoutManager(this));
-        binding.rvTopPicks.setAdapter(adapter);
+        // 3) Configure the RecyclerView’s LayoutManager now (no adapter yet)
+        binding.rvTopPicks.setLayoutManager(
+                new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        );
 
-        db = FirebaseFirestore.getInstance();
+        // 4) Fetch “Top Picks” from Firestore. Once they arrive, construct and set the adapter.
+        firestore.loadTopPicks(10, recipesList -> {
+            // This callback runs on the main thread. We now have a List<Recipe> in recipesList.
+
+            binding.rvTopPicks.setVisibility(android.view.View.VISIBLE);
+
+            // 5) Create the adapter now that we have data
+            adapter = new RecipeAdaptor(recipesList);
+
+            // 6) Give it to the RecyclerView
+            binding.rvTopPicks.setAdapter(adapter);
+        });
+
     }
 
     public void onCategoryClicked(View view) {
