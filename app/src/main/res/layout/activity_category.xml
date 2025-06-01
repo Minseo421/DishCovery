@@ -112,5 +112,4 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_category_recipe"/>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
