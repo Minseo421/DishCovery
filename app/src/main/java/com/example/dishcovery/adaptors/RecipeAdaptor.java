@@ -31,7 +31,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
         View view = LayoutInflater.from(context)
-                .inflate(R.layout.item_top_pick, parent, false);
+                .inflate(R.layout.item_category_recipe, parent, false);
         return new ViewHolder(view);
     }
 
