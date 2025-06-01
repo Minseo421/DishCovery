@@ -13,13 +13,13 @@ import com.example.dishcovery.models.InstructionStep;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ListActivity extends AppCompatActivity {
+public class DetailsActivity extends AppCompatActivity {
     private RecyclerView rvInstructions;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_list);
+        setContentView(R.layout.activity_details);
 
         rvInstructions = findViewById(R.id.rvInstructions);
         rvInstructions.setLayoutManager(new LinearLayoutManager(this));
