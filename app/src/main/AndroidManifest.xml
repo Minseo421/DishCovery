@@ -12,6 +12,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DishCovery"
         tools:targetApi="31">
+        <activity android:name=".DetailsActivity"
+            android:exported="false"/>
         <activity
             android:name=".CategoryActivity"
             android:exported="false" />

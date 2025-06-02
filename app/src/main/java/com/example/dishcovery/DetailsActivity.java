@@ -33,24 +33,5 @@ public class DetailsActivity extends AppCompatActivity {
         rvInstructions.setAdapter(adapter);
     }
 
-    public void onCategory1Clicked(View v) {
-
-    }
-
-    public void onCategory2Clicked(View v) {
-
-    }
-
-    public void onCategory3Clicked(View v) {
-
-    }
-
-    public void onCategory4Clicked(View v) {
-
-    }
-
-    public void onCategory5Clicked(View v) {
-
-    }
 
 }

@@ -110,24 +110,4 @@ public class MainActivity extends AppCompatActivity {
         startActivity(i);
     }
 
-    public void onCategoryClicked(View view) {
-        String categoryName = view.getTag().toString();
-        onCategorySelected(new Category(categoryName));
-    }
-
-    private void onCategorySelected(Category category) {
-        // TODO: launch ListActivity with this category
-        Toast.makeText(this, category.getName().toUpperCase(), Toast.LENGTH_SHORT).show();
-
-        // 1. Create an Intent to start ListActivity
-        Intent intent = new Intent(this, ListActivity.class);
-
-        // 2. Put the Category’s ID (or name) as an extra
-        //    For example, if Category has getId() (a String):
-        //intent.putExtra("categoryId", category.getId());
-        intent.putExtra("categoryName", category.getName());
-
-        // 3. Launch ListActivity
-        startActivity(intent);
-    }
 }

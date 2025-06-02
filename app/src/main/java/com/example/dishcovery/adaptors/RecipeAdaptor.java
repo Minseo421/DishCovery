@@ -1,6 +1,7 @@
 package com.example.dishcovery.adaptors;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.dishcovery.DetailsActivity;
 import com.example.dishcovery.models.Recipe;
 import com.example.dishcovery.R;
 
@@ -85,7 +87,6 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         TextView difficulty;
         TextView time;
 
-
         public ViewHolder(View itemView) {
             super(itemView);
             // cache your views
@@ -102,14 +103,9 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         public void onClick(View v) {
             int position = getAdapterPosition();
             if (position != RecyclerView.NO_POSITION) {
-                Recipe clicked = recipes.get(position);
-
-                Toast.makeText(context,
-                        "Clicked: " + clicked.getName(),
-                        Toast.LENGTH_SHORT).show();
-
-                // or if you have a callback:
-                // clickListener.onRecipeClicked(clicked);
+                Context context = itemView.getContext();
+                Intent i = new Intent(context, DetailsActivity.class);
+                context.startActivity(i);
             }
         }
     }
