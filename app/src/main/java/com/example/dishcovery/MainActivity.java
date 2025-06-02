@@ -1,5 +1,6 @@
 package com.example.dishcovery;
 
+import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -10,21 +11,25 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
+import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityMainBinding;
 import com.example.dishcovery.models.Category;
 import com.example.dishcovery.models.Recipe;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private RecipeAdaptor adapter;
+    private FirestoreAdaptor firestore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,23 +46,68 @@ public class MainActivity extends AppCompatActivity {
                     return insets;
                 });
 
-        /*
-        * FOLLOWING IS JUST DUMMY DATA FOR TESTING
-        * TODO: replace with firestore data
-        * */
-        List<Recipe> dummy = new ArrayList<>();
-        for (int i = 1; i <= 10; i++) {
-            dummy.add(new Recipe(
-                    "id"+i,
-                    "Dish " + i,
-                    "A yummy sample dish #" + i,
-                    Collections.singletonList("")  // placeholder imageUrl
-            ));
-        }
-        adapter = new RecipeAdaptor(dummy);
+        firestore = new FirestoreAdaptor();
 
-        binding.rvTopPicks.setLayoutManager(new LinearLayoutManager(this));
-        binding.rvTopPicks.setAdapter(adapter);
+        binding.rvTopPicks.setLayoutManager(
+                new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        );
+
+        firestore.loadTopPicks(10, recipesList -> {
+
+            binding.rvTopPicks.setVisibility(android.view.View.VISIBLE);
+
+            adapter = new RecipeAdaptor(recipesList);
+
+            binding.rvTopPicks.setAdapter(adapter);
+        });
+
+        binding.cardItalian.setOnClickListener(v ->
+                openCategory("Italian", "CAT_Italian")
+        );
+        binding.cardKorean.setOnClickListener(v ->
+                openCategory("Korean", "CAT_Korean")
+        );
+        binding.cardThai.setOnClickListener(v ->
+                openCategory("Thai", "CAT_Thai")
+        );
+        binding.cardIndian.setOnClickListener(v ->
+                openCategory("Indian", "CAT_Indian")
+        );
+        binding.cardDessert.setOnClickListener(v ->
+                openCategory("Dessert", "CAT_Dessert")
+        );
+
+//        binding.searchBar.setOnQueryTextListener(
+//                new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
+//                    @Override
+//                    public boolean onQueryTextSubmit(String query) {
+//                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
+//                        i.putExtra("searchQuery", query);
+//                        startActivity(i);
+//                        return true;
+//                    }
+//                    @Override
+//                    public boolean onQueryTextChange(String newText) {
+//                        return false;
+//                    }
+//                }
+//        );
+
+    }
+
+    private void openCategory(String categoryName, String categoryId) {
+        if (categoryId == null) {
+            Toast.makeText(
+                    this,
+                    "Category ID not set for " + categoryName,
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+        Intent i = new Intent(this, CategoryActivity.class);
+        i.putExtra(CategoryActivity.EXTRA_CATEGORY_ID, categoryId);
+        i.putExtra(CategoryActivity.EXTRA_CATEGORY_NAME, categoryName);
+        startActivity(i);
     }
 
     public void onCategoryClicked(View view) {

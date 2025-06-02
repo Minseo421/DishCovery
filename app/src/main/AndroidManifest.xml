@@ -13,7 +13,7 @@
         android:theme="@style/Theme.DishCovery"
         tools:targetApi="31">
         <activity
-            android:name=".ListActivity"
+            android:name=".CategoryActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
