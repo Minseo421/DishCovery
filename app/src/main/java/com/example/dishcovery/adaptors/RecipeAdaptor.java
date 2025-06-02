@@ -47,7 +47,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         holder.title.setText(r.getName());
         holder.description.setText(r.getDescription());
 
-        holder.difficulty.setText(r.getDifficulty());
+        holder.difficulty.setText(r.getDifficulty().substring(0, 1).toUpperCase() + r.getDifficulty().substring(1));
         holder.time.setText(new StringBuilder().append(r.getTime()).append(" mins").toString());
 
         String fullName = r.getImageNames().get(0); // e.g. "image_italian6a.jpg"
