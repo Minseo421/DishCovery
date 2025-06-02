@@ -11,6 +11,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.dishcovery.LikedRecipesManager;
 import com.example.dishcovery.models.Recipe;
 import com.example.dishcovery.R;
 
@@ -43,6 +44,8 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int pos) {
         Recipe r = recipes.get(pos);
+        String recipeId = r.getId();
+
         holder.title.setText(r.getName());
         holder.description.setText(r.getDescription());
         holder.difficulty.setText(r.getDifficulty());
@@ -59,18 +62,22 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
             holder.image.setImageResource(drawableId);
         }
 
-        // Like toggle logic
-        if (r.isLiked()) {
-            holder.imgLike.setImageResource(R.drawable.filled_like);
-        } else {
-            holder.imgLike.setImageResource(R.drawable.empty_like);
-        }
+        // Sync like state with SharedPreferences
+        boolean liked = LikedRecipesManager.isLiked(context, recipeId);
+        r.setLiked(liked);
+        holder.imgLike.setImageResource(liked ? R.drawable.filled_like : R.drawable.empty_like);
 
         holder.imgLike.setOnClickListener(v -> {
             boolean newLikedState = !r.isLiked();
             r.setLiked(newLikedState);
-            holder.imgLike.setImageResource(
-                    newLikedState ? R.drawable.filled_like : R.drawable.empty_like);
+
+            if (newLikedState) {
+                LikedRecipesManager.like(context, recipeId);
+                holder.imgLike.setImageResource(R.drawable.filled_like);
+            } else {
+                LikedRecipesManager.unlike(context, recipeId);
+                holder.imgLike.setImageResource(R.drawable.empty_like);
+            }
         });
     }
 
