@@ -100,7 +100,30 @@
                     android:text="Time"
                     android:textColor="#FF9C22"/>
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/like"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_difficulty_bar"
+                android:layout_toEndOf="@+id/recipeTime"
+                android:layout_alignBottom="@+id/recipeDifficulty"
+                android:layout_marginStart="5dp">
+
+                <ImageView
+                    android:id="@+id/imgLike"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_marginTop="3dp"
+                    android:src="@drawable/empty_like"/>
+
+            </LinearLayout>
+
         </RelativeLayout>
+
 
 
 </androidx.cardview.widget.CardView>
