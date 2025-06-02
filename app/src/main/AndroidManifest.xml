@@ -16,7 +16,7 @@
             android:name=".SearchActivity"
             android:exported="false" />
         <activity
-            android:name=".CategoryActivity"
+            android:name=".ListActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"

@@ -1,6 +1,5 @@
 package com.example.dishcovery;
 
-import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -110,9 +109,9 @@ public class MainActivity extends AppCompatActivity {
             ).show();
             return;
         }
-        Intent i = new Intent(this, CategoryActivity.class);
-        i.putExtra(CategoryActivity.EXTRA_CATEGORY_ID, categoryId);
-        i.putExtra(CategoryActivity.EXTRA_CATEGORY_NAME, categoryName);
+        Intent i = new Intent(this, ListActivity.class);
+        i.putExtra(ListActivity.EXTRA_CATEGORY_ID, categoryId);
+        i.putExtra(ListActivity.EXTRA_CATEGORY_NAME, categoryName);
         startActivity(i);
     }
 

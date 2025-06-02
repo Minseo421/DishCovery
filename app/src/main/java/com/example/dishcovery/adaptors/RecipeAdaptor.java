@@ -11,16 +11,16 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.dishcovery.LikedRecipesManager;
 import com.example.dishcovery.models.Recipe;
 import com.example.dishcovery.R;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder> {
 
     private List<Recipe> recipes;
-    private Context   context;
+    private Context context;
 
     public RecipeAdaptor(List<Recipe> data) {
         this.recipes = data;
@@ -44,32 +44,41 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int pos) {
         Recipe r = recipes.get(pos);
+        String recipeId = r.getId();
+
         holder.title.setText(r.getName());
         holder.description.setText(r.getDescription());
-
         holder.difficulty.setText(r.getDifficulty());
-        holder.time.setText(new StringBuilder().append(r.getTime()).append(" mins").toString());
+        holder.time.setText(r.getTime() + " mins");
 
-        String fullName = r.getImageNames().get(0); // e.g. "image_italian6a.jpg"
-
-        // Strip the file extension
-        String baseName = fullName;
+        String fullName = r.getImageNames().get(0);
         int dotIndex = fullName.lastIndexOf('.');
-        if (dotIndex > 0) {
-            baseName = fullName.substring(0, dotIndex);
-        }
+        String baseName = dotIndex > 0 ? fullName.substring(0, dotIndex) : fullName;
 
-        int drawableId = holder.image.getContext()
-                .getResources()
-                .getIdentifier(
-                        baseName,
-                        "drawable",
-                        holder.image.getContext().getPackageName()
-                );
+        int drawableId = context.getResources().getIdentifier(
+                baseName, "drawable", context.getPackageName());
 
         if (drawableId != 0) {
             holder.image.setImageResource(drawableId);
         }
+
+        // Sync like state with SharedPreferences
+        boolean liked = LikedRecipesManager.isLiked(context, recipeId);
+        r.setLiked(liked);
+        holder.imgLike.setImageResource(liked ? R.drawable.filled_like : R.drawable.empty_like);
+
+        holder.imgLike.setOnClickListener(v -> {
+            boolean newLikedState = !r.isLiked();
+            r.setLiked(newLikedState);
+
+            if (newLikedState) {
+                LikedRecipesManager.like(context, recipeId);
+                holder.imgLike.setImageResource(R.drawable.filled_like);
+            } else {
+                LikedRecipesManager.unlike(context, recipeId);
+                holder.imgLike.setImageResource(R.drawable.empty_like);
+            }
+        });
     }
 
     @Override
@@ -77,24 +86,19 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         return recipes.size();
     }
 
-    public class ViewHolder extends RecyclerView.ViewHolder
-            implements View.OnClickListener {
+    public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         ImageView image;
-        TextView  title;
-        TextView  description;
-        TextView difficulty;
-        TextView time;
-
+        TextView title, description, difficulty, time;
+        ImageView imgLike;
 
         public ViewHolder(View itemView) {
             super(itemView);
-            // cache your views
             image = itemView.findViewById(R.id.imgRecipe);
             title = itemView.findViewById(R.id.tvRecipeTitle);
             description = itemView.findViewById(R.id.tvRecipeDescription);
             difficulty = itemView.findViewById(R.id.tvRecipeDifficulty);
             time = itemView.findViewById(R.id.tvRecipeTime);
-
+            imgLike = itemView.findViewById(R.id.imgLike);
             itemView.setOnClickListener(this);
         }
 
@@ -103,13 +107,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
             int position = getAdapterPosition();
             if (position != RecyclerView.NO_POSITION) {
                 Recipe clicked = recipes.get(position);
-
-                Toast.makeText(context,
-                        "Clicked: " + clicked.getName(),
-                        Toast.LENGTH_SHORT).show();
-
-                // or if you have a callback:
-                // clickListener.onRecipeClicked(clicked);
+                Toast.makeText(context, "Clicked: " + clicked.getName(), Toast.LENGTH_SHORT).show();
             }
         }
     }
