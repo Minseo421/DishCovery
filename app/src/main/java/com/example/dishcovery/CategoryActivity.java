@@ -73,7 +73,7 @@ public class CategoryActivity extends AppCompatActivity {
                 new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         );
 
-        firestore.loadRecipes("CAT_Italian", recipesList -> {
+        firestore.loadRecipes(categoryId, recipesList -> {
             binding.rvResults.setVisibility(android.view.View.VISIBLE);
             adapter = new RecipeAdaptor(recipesList);
             binding.rvResults.setAdapter(adapter);
