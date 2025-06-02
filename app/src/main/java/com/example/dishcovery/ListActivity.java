@@ -17,7 +17,7 @@ import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityCategoryBinding;
 
 
-public class CategoryActivity extends AppCompatActivity {
+public class ListActivity extends AppCompatActivity {
     public static final String EXTRA_CATEGORY_ID   = "categoryId";
     public static final String EXTRA_CATEGORY_NAME = "categoryName";
 
