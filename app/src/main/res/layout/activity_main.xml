@@ -32,15 +32,15 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_margin="16dp">
 
-        <SearchView
-            android:id="@+id/search_bar"
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/searchView"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
             android:iconifiedByDefault="false"
-            android:queryHint="Search"
+            app:queryHint="Search for recipes..."
             android:queryBackground="@null"
             android:textColor="@color/black"
             android:inputType="text"

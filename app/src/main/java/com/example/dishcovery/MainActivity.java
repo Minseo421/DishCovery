@@ -1,6 +1,5 @@
 package com.example.dishcovery;
 
-import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -10,6 +9,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
+import android.widget.SearchView.OnQueryTextListener;
 
 import android.util.Log;
 import android.view.View;
@@ -77,21 +78,25 @@ public class MainActivity extends AppCompatActivity {
                 openCategory("Dessert", "CAT_Dessert")
         );
 
-//        binding.searchBar.setOnQueryTextListener(
-//                new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
-//                    @Override
-//                    public boolean onQueryTextSubmit(String query) {
-//                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
-//                        i.putExtra("searchQuery", query);
-//                        startActivity(i);
-//                        return true;
-//                    }
-//                    @Override
-//                    public boolean onQueryTextChange(String newText) {
-//                        return false;
-//                    }
-//                }
-//        );
+        binding.searchView.setOnQueryTextListener(
+                new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
+                    @Override
+                    public boolean onQueryTextSubmit(String query) {
+                        binding.searchBar.clearFocus();
+
+                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
+                        i.putExtra("searchQuery", query);
+                        startActivity(i);
+                        return true;
+                    }
+
+                    @Override
+                    public boolean onQueryTextChange(String newText) {
+                        // We are not doing live-filtering here, so do nothing.
+                        return false;
+                    }
+                }
+        );
 
     }
 
@@ -104,9 +109,9 @@ public class MainActivity extends AppCompatActivity {
             ).show();
             return;
         }
-        Intent i = new Intent(this, CategoryActivity.class);
-        i.putExtra(CategoryActivity.EXTRA_CATEGORY_ID, categoryId);
-        i.putExtra(CategoryActivity.EXTRA_CATEGORY_NAME, categoryName);
+        Intent i = new Intent(this, ListActivity.class);
+        i.putExtra(ListActivity.EXTRA_CATEGORY_ID, categoryId);
+        i.putExtra(ListActivity.EXTRA_CATEGORY_NAME, categoryName);
         startActivity(i);
     }
 

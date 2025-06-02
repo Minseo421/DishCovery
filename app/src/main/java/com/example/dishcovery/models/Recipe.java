@@ -17,6 +17,7 @@ public class Recipe {
     private Timestamp updatedAt;
     private String difficulty;
     private int time;
+    private boolean liked = false;
 
     public Recipe() { }
 
@@ -82,4 +83,12 @@ public class Recipe {
     public int getTime() {return time;}
 
     public void setTime(int time) {this.time = time;}
+
+    public boolean isLiked() {
+        return liked;
+    }
+
+    public void setLiked(boolean liked) {
+        this.liked = liked;
+    }
 }
