@@ -17,7 +17,7 @@ import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityListBinding;
 
 public class ListActivity extends AppCompatActivity {
-    public static final String EXTRA_CATEGORY_ID   = "categoryId";
+    public static final String EXTRA_CATEGORY_ID = "categoryId";
     public static final String EXTRA_CATEGORY_NAME = "categoryName";
 
     private RecipeAdaptor adapter;
@@ -25,7 +25,6 @@ public class ListActivity extends AppCompatActivity {
     private String categoryName;
     private ActivityListBinding binding;
     private FirestoreAdaptor firestore;
-
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -47,7 +46,6 @@ public class ListActivity extends AppCompatActivity {
         categoryName = intent.getStringExtra(EXTRA_CATEGORY_NAME);
 
         if (categoryName == null) {
-            // If no category was passed, just show a toast and finish
             Toast.makeText(this, "No category specified.", Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -67,5 +65,26 @@ public class ListActivity extends AppCompatActivity {
             binding.rvResults.setAdapter(adapter);
         });
 
+        binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alpabet);
+        binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+        binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+
+        binding.btnSortAlphabet.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alpabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+        });
+
+        binding.btnSortDifficulty.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alpabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.o_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+        });
+
+        binding.btnSortTime.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alpabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.o_selected_time);
+        });
     }
 }
