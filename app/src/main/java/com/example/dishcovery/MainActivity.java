@@ -53,44 +53,66 @@ public class MainActivity extends AppCompatActivity {
 
         firestore = new FirestoreAdaptor();
 
-        /*
-        * FOLLOWING IS JUST DUMMY DATA FOR TESTING
-        * TODO: replace with firestore data
-        * */
-        List<Recipe> dummy = new ArrayList<>();
-        for (int i = 1; i <= 10; i++) {
-            dummy.add(new Recipe(
-                    "name"+i,
-                    "A yummy sample dish #" + i,
-                    Collections.singletonList(""),  // placeholder ingredients
-                    Collections.singletonList(""),  // placeholder steps
-                    Collections.singletonList(""),  // placeholder imageUrl
-                    "category"+i,
-                    "easy",
-                    30,
-                    i
-            ));
-        }
-//        adapter = new RecipeAdaptor(dummy);
-
-        // 3) Configure the RecyclerView’s LayoutManager now (no adapter yet)
         binding.rvTopPicks.setLayoutManager(
                 new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         );
 
-        // 4) Fetch “Top Picks” from Firestore. Once they arrive, construct and set the adapter.
         firestore.loadTopPicks(10, recipesList -> {
-            // This callback runs on the main thread. We now have a List<Recipe> in recipesList.
 
             binding.rvTopPicks.setVisibility(android.view.View.VISIBLE);
 
-            // 5) Create the adapter now that we have data
             adapter = new RecipeAdaptor(recipesList);
 
-            // 6) Give it to the RecyclerView
             binding.rvTopPicks.setAdapter(adapter);
         });
 
+        binding.cardItalian.setOnClickListener(v ->
+                openCategory("Italian", "CAT_Italian")
+        );
+        binding.cardKorean.setOnClickListener(v ->
+                openCategory("Korean", "CAT_Korean")
+        );
+        binding.cardThai.setOnClickListener(v ->
+                openCategory("Thai", "CAT_Thai")
+        );
+        binding.cardIndian.setOnClickListener(v ->
+                openCategory("Indian", "CAT_Indian")
+        );
+        binding.cardDessert.setOnClickListener(v ->
+                openCategory("Dessert", "CAT_Dessert")
+        );
+
+//        binding.searchBar.setOnQueryTextListener(
+//                new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
+//                    @Override
+//                    public boolean onQueryTextSubmit(String query) {
+//                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
+//                        i.putExtra("searchQuery", query);
+//                        startActivity(i);
+//                        return true;
+//                    }
+//                    @Override
+//                    public boolean onQueryTextChange(String newText) {
+//                        return false;
+//                    }
+//                }
+//        );
+
+    }
+
+    private void openCategory(String categoryName, String categoryId) {
+        if (categoryId == null) {
+            Toast.makeText(
+                    this,
+                    "Category ID not set for " + categoryName,
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+        Intent i = new Intent(this, CategoryActivity.class);
+        i.putExtra(CategoryActivity.EXTRA_CATEGORY_ID, categoryId);
+        i.putExtra(CategoryActivity.EXTRA_CATEGORY_NAME, categoryName);
+        startActivity(i);
     }
 
     public void onCategoryClicked(View view) {

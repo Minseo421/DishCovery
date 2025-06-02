@@ -26,6 +26,12 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         this.recipes = data;
     }
 
+    public void setRecipes(List<Recipe> newList) {
+        recipes.clear();
+        recipes.addAll(newList);
+        notifyDataSetChanged();
+    }
+
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -39,9 +45,10 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     public void onBindViewHolder(@NonNull ViewHolder holder, int pos) {
         Recipe r = recipes.get(pos);
         holder.title.setText(r.getName());
+        holder.description.setText(r.getDescription());
 
-//        holder.difficultyText.setText(r.getDifficulty());
-//        holder.timeText.setText(r.getTime() + " mins");
+        holder.difficulty.setText(r.getDifficulty());
+        holder.time.setText(new StringBuilder().append(r.getTime()).append(" mins").toString());
 
         String fullName = r.getImageNames().get(0); // e.g. "image_italian6a.jpg"
 
@@ -74,13 +81,20 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
             implements View.OnClickListener {
         ImageView image;
         TextView  title;
+        TextView  description;
+        TextView difficulty;
+        TextView time;
+
 
         public ViewHolder(View itemView) {
             super(itemView);
             // cache your views
             image = itemView.findViewById(R.id.imgRecipe);
             title = itemView.findViewById(R.id.tvRecipeTitle);
-            // wire up the click listener to the whole row
+            description = itemView.findViewById(R.id.tvRecipeDescription);
+            difficulty = itemView.findViewById(R.id.tvRecipeDifficulty);
+            time = itemView.findViewById(R.id.tvRecipeTime);
+
             itemView.setOnClickListener(this);
         }
 

@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -15,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityCategoryBinding;
 import com.example.dishcovery.databinding.ActivityMainBinding;
@@ -24,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+
 public class CategoryActivity extends AppCompatActivity {
     public static final String EXTRA_CATEGORY_ID   = "categoryId";
     public static final String EXTRA_CATEGORY_NAME = "categoryName";
@@ -31,7 +34,8 @@ public class CategoryActivity extends AppCompatActivity {
     private RecipeAdaptor adapter;
     private String categoryId;
     private String categoryName;
-    private com.example.dishcovery.databinding.ActivityCategoryBinding binding;
+    private ActivityCategoryBinding binding;
+    private FirestoreAdaptor firestore;
 
 
     @Override
@@ -48,8 +52,9 @@ public class CategoryActivity extends AppCompatActivity {
                     v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                     return insets;
                 });
+
         Intent intent = getIntent();
-        //categoryId   = intent.getStringExtra(EXTRA_CATEGORY_ID);
+        categoryId = intent.getStringExtra(EXTRA_CATEGORY_ID);
         categoryName = intent.getStringExtra(EXTRA_CATEGORY_NAME);
 
         if (categoryName == null) {
@@ -59,33 +64,20 @@ public class CategoryActivity extends AppCompatActivity {
             return;
         }
 
+        // 4) Display the category name
         binding.categoryLabel.setText(categoryName);
 
-        //TODO SETUP REAL DATA THIS IS TEMPORARY
-        List<Recipe> dummyRecipes = new ArrayList<>();
-        for (int i = 1; i <= 8; i++) {
-            dummyRecipes.add(new Recipe(
-                    "name"+i,
-                    "A yummy sample dish #" + i,
-                    Collections.singletonList(""),  // placeholder ingredients
-                    Collections.singletonList(""),  // placeholder steps
-                    Collections.singletonList(""),  // placeholder imageUrl
-                    "category"+i,
-                    "easy",
-                    30,
-                    i
-            ));
-        }
+        firestore = new FirestoreAdaptor();
 
-        adapter = new RecipeAdaptor(dummyRecipes);
+        binding.rvResults.setLayoutManager(
+                new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        );
 
-        binding.rvResults.setLayoutManager(new LinearLayoutManager(this));
-        binding.rvResults.setAdapter(adapter);
+        firestore.loadRecipes("CAT_Italian", recipesList -> {
+            binding.rvResults.setVisibility(android.view.View.VISIBLE);
+            adapter = new RecipeAdaptor(recipesList);
+            binding.rvResults.setAdapter(adapter);
+        });
 
-        // 5) — LATER — Replace the dummy block with Firestore query:
-        //    FirestoreAdapter firestore = new FirestoreAdapter();
-        //    firestore.loadRecipes(categoryId, recipesList -> {
-        //        runOnUiThread(() -> adapter.setRecipes(recipesList));
-        //    });
     }
 }

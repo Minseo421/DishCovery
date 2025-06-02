@@ -83,7 +83,7 @@
             app:cardCornerRadius="8dp"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:focusable="true"
-            android:onClick="onCategoryClicked"
+            android:clickable="true"
             android:tag="italian"
             android:layout_margin="4dp">
 
@@ -118,7 +118,7 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:onClick="onCategoryClicked"
+            android:clickable="true"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:tag="korean">
 
@@ -154,7 +154,7 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:onClick="onCategoryClicked"
+            android:clickable="true"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:tag="thai">
 
@@ -189,7 +189,7 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:onClick="onCategoryClicked"
+            android:clickable="true"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:tag="indian">
 
@@ -225,7 +225,7 @@
             app:cardCornerRadius="8dp"
             android:layout_margin="4dp"
             android:focusable="true"
-            android:onClick="onCategoryClicked"
+            android:clickable="true"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:tag="dessert">
 
