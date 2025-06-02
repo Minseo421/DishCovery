@@ -14,17 +14,16 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.RecipeAdaptor;
-import com.example.dishcovery.databinding.ActivityCategoryBinding;
+import com.example.dishcovery.databinding.ActivityListBinding;
 
-
-public class CategoryActivity extends AppCompatActivity {
+public class ListActivity extends AppCompatActivity {
     public static final String EXTRA_CATEGORY_ID   = "categoryId";
     public static final String EXTRA_CATEGORY_NAME = "categoryName";
 
     private RecipeAdaptor adapter;
     private String categoryId;
     private String categoryName;
-    private ActivityCategoryBinding binding;
+    private ActivityListBinding binding;
     private FirestoreAdaptor firestore;
 
 
@@ -33,7 +32,7 @@ public class CategoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         EdgeToEdge.enable(this);
-        binding = ActivityCategoryBinding.inflate(getLayoutInflater());
+        binding = ActivityListBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         ViewCompat.setOnApplyWindowInsetsListener(
