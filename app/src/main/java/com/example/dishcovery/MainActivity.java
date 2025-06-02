@@ -1,19 +1,15 @@
 package com.example.dishcovery;
 
-import android.app.Activity;
 import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.ListAdapter;
-import androidx.recyclerview.widget.RecyclerView;
 
 import android.util.Log;
 import android.view.View;
@@ -24,7 +20,6 @@ import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityMainBinding;
 import com.example.dishcovery.models.Category;
 import com.example.dishcovery.models.Recipe;
-import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -125,7 +120,7 @@ public class MainActivity extends AppCompatActivity {
         Toast.makeText(this, category.getName().toUpperCase(), Toast.LENGTH_SHORT).show();
 
         // 1. Create an Intent to start ListActivity
-        Intent intent = new Intent(this, CategoryActivity.class);
+        Intent intent = new Intent(this, ListActivity.class);
 
         // 2. Put the Category’s ID (or name) as an extra
         //    For example, if Category has getId() (a String):

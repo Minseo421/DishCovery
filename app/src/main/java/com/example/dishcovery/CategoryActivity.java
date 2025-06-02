@@ -1,10 +1,7 @@
 package com.example.dishcovery;
 
-import android.app.Activity;
-import android.app.ListActivity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -14,17 +11,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityCategoryBinding;
-import com.example.dishcovery.databinding.ActivityMainBinding;
-import com.example.dishcovery.models.Recipe;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 
 public class CategoryActivity extends AppCompatActivity {
