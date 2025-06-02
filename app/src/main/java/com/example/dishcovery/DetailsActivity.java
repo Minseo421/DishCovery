@@ -1,56 +1,99 @@
 package com.example.dishcovery;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.InstructionAdaptor;
 import com.example.dishcovery.models.InstructionStep;
+import com.example.dishcovery.databinding.ActivityDetailsBinding;
+import com.example.dishcovery.models.Recipe;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class DetailsActivity extends AppCompatActivity {
-    private RecyclerView rvInstructions;
+
+    public static final String EXTRA_RECIPE_ID   = "recipeId";
+
+    private String recipeId;
+    private String recipeName;
+    private ActivityDetailsBinding binding;
+    private FirestoreAdaptor firestore;
+
+    private Recipe recipe;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_details);
 
-        rvInstructions = findViewById(R.id.rvInstructions);
-        rvInstructions.setLayoutManager(new LinearLayoutManager(this));
+        EdgeToEdge.enable(this);
+        binding = ActivityDetailsBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        List<InstructionStep> steps = new ArrayList<>();
-        steps.add(new InstructionStep(1, R.drawable.step1, "Soak the rice cakes in warm water for 10–15 minutes."));
-        steps.add(new InstructionStep(2, R.drawable.step2, "Add gochujang, soy sauce, sugar, and boil."));
-        steps.add(new InstructionStep(3, R.drawable.step3, "Add green onions and finish."));
+        ViewCompat.setOnApplyWindowInsetsListener(
+                binding.main, (v, insets) -> {
+                    Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                    return insets;
+                });
 
-        InstructionAdaptor adapter = new InstructionAdaptor(steps);
-        rvInstructions.setAdapter(adapter);
+        Intent intent = getIntent();
+        recipeId = intent.getStringExtra(EXTRA_RECIPE_ID);
+
+        if (recipeId == null) {
+            // If no category was passed, just show a toast and finish
+            Toast.makeText(this, "No category specified.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        firestore = new FirestoreAdaptor();
+
+        firestore.getRecipeById(recipeId, recipe -> {
+            if (recipe != null) {
+                binding.tvRecipeTitle.setText(recipe.getName());
+                binding.tvRecipeDifficulty.setText(recipe.getDifficulty().substring(0, 1).toUpperCase() + recipe.getDifficulty().substring(1));
+                binding.tvRecipeTime.setText(recipe.getTime() + " mins");
+                String fullName = recipe.getImageNames().get(0);
+
+                String baseName = fullName;
+                int dotIndex = fullName.lastIndexOf('.');
+                if (dotIndex > 0) {
+                    baseName = fullName.substring(0, dotIndex);
+                }
+                int drawableId = getResources().getIdentifier(baseName, "drawable", getPackageName());
+                binding.imgRecipe.setImageResource(drawableId);
+            } else {
+                Toast.makeText(this, "Failed to load recipe", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+
+            binding.tvRecipeTitle.setText(recipe.getName());
+            binding.tvRecipeDifficulty.setText(recipe.getDifficulty().substring(0, 1).toUpperCase() + recipe.getDifficulty().substring(1));
+            binding.tvRecipeTime.setText(recipe.getTime() + " mins");
+            String fullName = recipe.getImageNames().get(0);
+
+            String baseName = fullName;
+            int dotIndex = fullName.lastIndexOf('.');
+            if (dotIndex > 0) {
+                baseName = fullName.substring(0, dotIndex);
+            }
+            int drawableId = getResources().getIdentifier(baseName, "drawable", getPackageName());
+            binding.imgRecipe.setImageResource(drawableId);
+        });
+
     }
 
-    public void onCategory1Clicked(View v) {
-
-    }
-
-    public void onCategory2Clicked(View v) {
-
-    }
-
-    public void onCategory3Clicked(View v) {
-
-    }
-
-    public void onCategory4Clicked(View v) {
-
-    }
-
-    public void onCategory5Clicked(View v) {
-
-    }
 
 }

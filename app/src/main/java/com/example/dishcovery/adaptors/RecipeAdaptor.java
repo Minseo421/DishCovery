@@ -1,6 +1,7 @@
 package com.example.dishcovery.adaptors;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,10 +12,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.dishcovery.DetailsActivity;
 import com.example.dishcovery.LikedRecipesManager;
 import com.example.dishcovery.models.Recipe;
 import com.example.dishcovery.R;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder> {
@@ -45,11 +48,13 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     public void onBindViewHolder(@NonNull ViewHolder holder, int pos) {
         Recipe r = recipes.get(pos);
         String recipeId = r.getId();
+        holder.bind(r);
 
         holder.title.setText(r.getName());
         holder.description.setText(r.getDescription());
-        holder.difficulty.setText(r.getDifficulty());
-        holder.time.setText(r.getTime() + " mins");
+
+        holder.difficulty.setText(r.getDifficulty().substring(0, 1).toUpperCase() + r.getDifficulty().substring(1));
+        holder.time.setText(new StringBuilder().append(r.getTime()).append(" mins").toString());
 
         String fullName = r.getImageNames().get(0);
         int dotIndex = fullName.lastIndexOf('.');
@@ -88,7 +93,12 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
 
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         ImageView image;
-        TextView title, description, difficulty, time;
+        TextView  title;
+        TextView  description;
+        TextView difficulty;
+        TextView time;
+
+        Recipe recipe;
         ImageView imgLike;
 
         public ViewHolder(View itemView) {
@@ -101,13 +111,20 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
             imgLike = itemView.findViewById(R.id.imgLike);
             itemView.setOnClickListener(this);
         }
-
+        public void bind(Recipe recipe) {
+            this.recipe = recipe;
+        }
         @Override
         public void onClick(View v) {
             int position = getAdapterPosition();
             if (position != RecyclerView.NO_POSITION) {
-                Recipe clicked = recipes.get(position);
-                Toast.makeText(context, "Clicked: " + clicked.getName(), Toast.LENGTH_SHORT).show();
+//                Recipe clicked = recipes.get(position);
+//                Toast.makeText(context, clicked.getName(), Toast.LENGTH_SHORT).show();
+
+                Context context = itemView.getContext();
+                Intent i = new Intent(context, DetailsActivity.class);
+                i.putExtra(DetailsActivity.EXTRA_RECIPE_ID, recipe.getId());
+                context.startActivity(i);
             }
         }
     }
