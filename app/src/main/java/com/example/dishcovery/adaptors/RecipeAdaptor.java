@@ -46,6 +46,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int pos) {
         Recipe r = recipes.get(pos);
+        holder.bind(r);
         holder.title.setText(r.getName());
         holder.description.setText(r.getDescription());
 
@@ -87,6 +88,8 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         TextView difficulty;
         TextView time;
 
+        Recipe recipe;
+
         public ViewHolder(View itemView) {
             super(itemView);
             // cache your views
@@ -98,13 +101,16 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
 
             itemView.setOnClickListener(this);
         }
-
+        public void bind(Recipe recipe) {
+            this.recipe = recipe;
+        }
         @Override
         public void onClick(View v) {
             int position = getAdapterPosition();
             if (position != RecyclerView.NO_POSITION) {
                 Context context = itemView.getContext();
                 Intent i = new Intent(context, DetailsActivity.class);
+                i.putExtra(DetailsActivity.EXTRA_RECIPE_ID, recipe.getId());
                 context.startActivity(i);
             }
         }
