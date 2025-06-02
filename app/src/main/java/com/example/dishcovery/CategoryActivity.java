@@ -54,7 +54,6 @@ public class CategoryActivity extends AppCompatActivity {
             return;
         }
 
-        // 4) Display the category name
         binding.categoryLabel.setText(categoryName);
 
         firestore = new FirestoreAdaptor();

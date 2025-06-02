@@ -11,6 +11,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import android.widget.SearchView.OnQueryTextListener;
+
 import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
@@ -77,21 +79,25 @@ public class MainActivity extends AppCompatActivity {
                 openCategory("Dessert", "CAT_Dessert")
         );
 
-//        binding.searchBar.setOnQueryTextListener(
-//                new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
-//                    @Override
-//                    public boolean onQueryTextSubmit(String query) {
-//                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
-//                        i.putExtra("searchQuery", query);
-//                        startActivity(i);
-//                        return true;
-//                    }
-//                    @Override
-//                    public boolean onQueryTextChange(String newText) {
-//                        return false;
-//                    }
-//                }
-//        );
+        binding.searchView.setOnQueryTextListener(
+                new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
+                    @Override
+                    public boolean onQueryTextSubmit(String query) {
+                        binding.searchBar.clearFocus();
+
+                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
+                        i.putExtra("searchQuery", query);
+                        startActivity(i);
+                        return true;
+                    }
+
+                    @Override
+                    public boolean onQueryTextChange(String newText) {
+                        // We are not doing live-filtering here, so do nothing.
+                        return false;
+                    }
+                }
+        );
 
     }
 
@@ -110,24 +116,4 @@ public class MainActivity extends AppCompatActivity {
         startActivity(i);
     }
 
-    public void onCategoryClicked(View view) {
-        String categoryName = view.getTag().toString();
-        onCategorySelected(new Category(categoryName));
-    }
-
-    private void onCategorySelected(Category category) {
-        // TODO: launch ListActivity with this category
-        Toast.makeText(this, category.getName().toUpperCase(), Toast.LENGTH_SHORT).show();
-
-        // 1. Create an Intent to start ListActivity
-        Intent intent = new Intent(this, ListActivity.class);
-
-        // 2. Put the Category’s ID (or name) as an extra
-        //    For example, if Category has getId() (a String):
-        //intent.putExtra("categoryId", category.getId());
-        intent.putExtra("categoryName", category.getName());
-
-        // 3. Launch ListActivity
-        startActivity(intent);
-    }
 }
