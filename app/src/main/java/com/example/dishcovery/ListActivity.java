@@ -68,5 +68,8 @@ public class ListActivity extends AppCompatActivity {
             binding.rvResults.setAdapter(adapter);
         });
 
+        findViewById(R.id.btnHome).setOnClickListener(v ->
+                startActivity(new Intent(this, MainActivity.class)));
+
     }
 }

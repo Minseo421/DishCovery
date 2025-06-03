@@ -1,5 +1,6 @@
 package com.example.dishcovery;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Toast;
@@ -55,6 +56,8 @@ public class SearchActivity extends AppCompatActivity {
         );
 
         searchRecipes(query);
+        findViewById(R.id.btnHome).setOnClickListener(v ->
+                startActivity(new Intent(this, MainActivity.class)));
     }
 
     private String formatQuery(String query){
@@ -103,5 +106,7 @@ public class SearchActivity extends AppCompatActivity {
                 binding.rvSearchResults.setAdapter(adapter);
             }
         });
+
     }
+
 }

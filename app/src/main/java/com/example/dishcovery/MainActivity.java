@@ -113,6 +113,9 @@ public class MainActivity extends AppCompatActivity {
         i.putExtra(ListActivity.EXTRA_CATEGORY_ID, categoryId);
         i.putExtra(ListActivity.EXTRA_CATEGORY_NAME, categoryName);
         startActivity(i);
+
+        findViewById(R.id.btnHome).setOnClickListener(v ->
+                startActivity(new Intent(this, MainActivity.class)));
     }
 
 }

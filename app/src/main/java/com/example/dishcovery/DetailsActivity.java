@@ -93,6 +93,10 @@ public class DetailsActivity extends AppCompatActivity {
             binding.imgRecipe.setImageResource(drawableId);
         });
 
+        findViewById(R.id.btnHome).setOnClickListener(v ->
+                startActivity(new Intent(this, MainActivity.class)));
+
+
     }
 
 
