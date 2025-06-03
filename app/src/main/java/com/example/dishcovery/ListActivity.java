@@ -19,10 +19,12 @@ import com.example.dishcovery.databinding.ActivityListBinding;
 import com.example.dishcovery.models.Recipe;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class ListActivity extends AppCompatActivity {
-    public static final String EXTRA_CATEGORY_ID   = "categoryId";
+    public static final String EXTRA_CATEGORY_ID = "categoryId";
     public static final String EXTRA_CATEGORY_NAME = "categoryName";
     public static final String EXTRA_LIKED_MODE = "likedMode";
 
@@ -33,6 +35,7 @@ public class ListActivity extends AppCompatActivity {
     private ActivityListBinding binding;
     private FirestoreAdaptor firestore;
 
+    private List<Recipe> recipeList = new ArrayList<>();
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -180,5 +183,48 @@ public class ListActivity extends AppCompatActivity {
             }
         });
 
+        // Default selection
+        binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alphabet);
+        binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+        binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+
+        binding.btnSortAlphabet.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alphabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+
+            Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
+            adapter.setRecipes(recipeList);
+        });
+
+        binding.btnSortDifficulty.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alphabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.o_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+
+            Collections.sort(recipeList, Comparator.comparingInt(r -> {
+                String d = r.getDifficulty().toLowerCase();
+                switch (d) {
+                    case "easy":
+                        return 1;
+                    case "medium":
+                        return 2;
+                    case "hard":
+                        return 3;
+                    default:
+                        return 4;
+                }
+            }));
+            adapter.setRecipes(recipeList);
+        });
+
+        binding.btnSortTime.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alphabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.o_selected_time);
+
+            Collections.sort(recipeList, Comparator.comparingInt(Recipe::getTime));
+            adapter.setRecipes(recipeList);
+        });
     }
 }
