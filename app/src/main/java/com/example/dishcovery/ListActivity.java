@@ -118,7 +118,7 @@ public class ListActivity extends AppCompatActivity {
                         "No results for “" + query + "”",
                         Toast.LENGTH_SHORT
                 ).show();
-                //binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
+                binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
                 binding.rvResults.setVisibility(android.view.View.GONE);
             } else {
                 binding.rvResults.setVisibility(android.view.View.VISIBLE);
