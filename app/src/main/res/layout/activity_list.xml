@@ -61,8 +61,7 @@
         app:layout_constraintTop_toBottomOf="@id/categoryLabel"
         app:layout_constraintLeft_toRightOf="@+id/searchRecipe"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="20dp"
-        android:layout_marginTop="20dp">
+        android:layout_marginEnd="20dp">
 
         <ImageView
             android:id="@+id/filterImage"
