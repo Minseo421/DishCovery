@@ -299,13 +299,21 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:layout_marginTop="10dp"
-        android:layout_marginBottom="12dp"
         app:layout_constraintTop_toBottomOf="@id/topPicksLabel"
+        app:layout_constraintBottom_toTopOf="@id/taskbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_category_recipe"/>
+
+    <include
+        layout="@layout/taskbar"
+        android:id="@+id/taskbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 

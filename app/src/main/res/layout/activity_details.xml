@@ -197,6 +197,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:layout_marginBottom="72dp"
         android:clipToPadding="false"
         android:padding="12dp"
         app:layout_constraintTop_toBottomOf="@id/tvInstructionsLabel"
@@ -204,33 +205,11 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/instruction_details" />
 
-    <!-- Individual Instructions -->
     <include
-        android:id="@+id/instructionDetail1"
-        layout="@layout/instruction_details"
-        android:layout_width="0dp"
+        layout="@layout/taskbar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/tvInstructionsLabel"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-    <include
-        android:id="@+id/instructionDetail2"
-        layout="@layout/instruction_details"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/instructionDetail1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-    <include
-        android:id="@+id/instructionDetail3"
-        layout="@layout/instruction_details"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/instructionDetail2"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintBottom_toBottomOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

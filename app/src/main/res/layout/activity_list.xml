@@ -8,6 +8,7 @@
     android:background="@color/light_orange"
     tools:context=".ListActivity">
 
+
     <TextView
         android:id="@+id/categoryLabel"
         android:layout_width="wrap_content"
@@ -94,11 +95,30 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:layout_marginTop="10dp"
-        android:layout_marginBottom="12dp"
         app:layout_constraintTop_toBottomOf="@id/searchRecipe"
+        app:layout_constraintBottom_toTopOf="@id/taskbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_category_recipe"/>
+
+    <ImageView
+        android:id="@+id/imgNoResults"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filterRecipe"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone"
+        android:src="@drawable/noresults"/>
+
+    <include
+        layout="@layout/taskbar"
+        android:id="@+id/taskbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
