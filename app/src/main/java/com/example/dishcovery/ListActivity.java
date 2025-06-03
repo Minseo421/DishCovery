@@ -99,6 +99,7 @@ public class ListActivity extends AppCompatActivity {
                             binding.rvResults.setVisibility(android.view.View.GONE);
                         } else {
                             recipeList = likedRecipes;
+                            Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
                             adapter = new RecipeAdaptor(recipeList);
                             binding.rvResults.setAdapter(adapter);
                             setupSorting();
@@ -130,6 +131,7 @@ public class ListActivity extends AppCompatActivity {
             firestore.loadRecipes(categoryId, recipes -> {
                 binding.rvResults.setVisibility(android.view.View.VISIBLE);
                 recipeList = new ArrayList<>(recipes);
+                Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
                 adapter = new RecipeAdaptor(recipeList);
                 binding.rvResults.setAdapter(adapter);
                 setupSorting();
@@ -184,6 +186,7 @@ public class ListActivity extends AppCompatActivity {
             } else {
                 binding.rvResults.setVisibility(android.view.View.VISIBLE);
                 recipeList = results;
+                Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
                 adapter = new RecipeAdaptor(recipeList);
                 binding.rvResults.setAdapter(adapter);
                 setupSorting();
