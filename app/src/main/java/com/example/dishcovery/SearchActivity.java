@@ -95,6 +95,8 @@ public class SearchActivity extends AppCompatActivity {
                         "No results for “" + query + "”",
                         Toast.LENGTH_SHORT
                 ).show();
+                binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
+                binding.rvSearchResults.setVisibility(android.view.View.GONE);
             } else {
                 binding.rvSearchResults.setVisibility(android.view.View.VISIBLE);
                 adapter = new RecipeAdaptor(results);
