@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
                     public boolean onQueryTextSubmit(String query) {
                         binding.searchBar.clearFocus();
 
-                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
+                        Intent i = new Intent(MainActivity.this, ListActivity.class);
                         i.putExtra("searchQuery", query);
                         startActivity(i);
                         return true;
