@@ -34,10 +34,15 @@ public class DetailsActivity extends AppCompatActivity {
 
     private String recipeId;
     private String recipeName;
+
+    private List<Integer> imageResIds;
     private ActivityDetailsBinding binding;
     private FirestoreAdaptor firestore;
 
     private Recipe recipe;
+
+    private int currentImagePosition = 0;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,9 +87,20 @@ public class DetailsActivity extends AppCompatActivity {
                     }
                 }
 
-                ImagePagerAdaptor pagerAdapter = new ImagePagerAdaptor(this, imageResIds);
-                binding.imagePager.setAdapter(pagerAdapter);
+                this.imageResIds = imageResIds;
 
+                ImagePagerAdaptor pagerAdapter = new ImagePagerAdaptor(this, imageResIds, v -> {
+                    showFullscreenOverlay();
+                });
+                binding.imagePager.setAdapter(pagerAdapter);
+                binding.imagePager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+                    @Override
+                    public void onPageSelected(int position) {
+                        super.onPageSelected(position);
+                        currentImagePosition = position;
+                    }
+                });
+                binding.fullscreenOverlay.setOnClickListener(v -> hideFullscreenOverlay());
 
                 List<String> ingredients = recipe.getIngredients();
 
@@ -145,7 +161,20 @@ public class DetailsActivity extends AppCompatActivity {
         return tv;
     }
 
+    private void showFullscreenOverlay() {
+        if (imageResIds == null || imageResIds.isEmpty()) return;
 
+        ViewPager2 fullscreenPager = findViewById(R.id.fullscreenPager);
+        fullscreenPager.setAdapter(new ImagePagerAdaptor(this, imageResIds, v -> hideFullscreenOverlay()));
 
+        // Set to current image from main pager
+        fullscreenPager.setCurrentItem(currentImagePosition, false);
 
+        binding.fullscreenOverlay.bringToFront();
+        binding.fullscreenOverlay.setVisibility(View.VISIBLE);
+    }
+
+    private void hideFullscreenOverlay() {
+        binding.fullscreenOverlay.setVisibility(View.GONE);
+    }
 }

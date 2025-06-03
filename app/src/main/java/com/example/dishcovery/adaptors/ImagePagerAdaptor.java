@@ -13,10 +13,12 @@ public class ImagePagerAdaptor extends RecyclerView.Adapter<ImagePagerAdaptor.Im
 
     private List<Integer> imageResIds;
     private Context context;
+    private View.OnClickListener imageClickListener;
 
-    public ImagePagerAdaptor(Context context, List<Integer> imageResIds) {
+    public ImagePagerAdaptor(Context context, List<Integer> imageResIds, View.OnClickListener imageClickListener) {
         this.context = context;
         this.imageResIds = imageResIds;
+        this.imageClickListener = imageClickListener;
     }
 
     @NonNull
@@ -34,6 +36,7 @@ public class ImagePagerAdaptor extends RecyclerView.Adapter<ImagePagerAdaptor.Im
     @Override
     public void onBindViewHolder(@NonNull ImageViewHolder holder, int position) {
         holder.imageView.setImageResource(imageResIds.get(position));
+        holder.imageView.setOnClickListener(imageClickListener);
     }
 
     @Override
@@ -50,4 +53,3 @@ public class ImagePagerAdaptor extends RecyclerView.Adapter<ImagePagerAdaptor.Im
         }
     }
 }
-
