@@ -1,9 +1,13 @@
 package com.example.dishcovery;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.Toast;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -74,6 +78,36 @@ public class DetailsActivity extends AppCompatActivity {
                 }
                 int drawableId = getResources().getIdentifier(baseName, "drawable", getPackageName());
                 binding.imgRecipe.setImageResource(drawableId);
+
+                List<String> ingredients = recipe.getIngredients();
+
+                for (int i = 0; i < ingredients.size(); i += 2) {
+                    LinearLayout row = new LinearLayout(this);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    row.setLayoutParams(new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                    ));
+
+                    row.addView(makeIngredientTextView(ingredients.get(i), true));
+
+                    if (i + 1 < ingredients.size()) {
+                        row.addView(makeIngredientTextView(ingredients.get(i + 1), false));
+                    } else {
+                        // add empty slot to balance the row
+                        TextView spacer = new TextView(this);
+                        spacer.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                        row.addView(spacer);
+                    }
+
+                    binding.ingredientsBox.addView(row);
+                }
+
+
+
+                binding.rvInstructions.setLayoutManager(new LinearLayoutManager(this));
+                InstructionAdaptor instructionAdaptor = new InstructionAdaptor(recipe.getSteps());
+                binding.rvInstructions.setAdapter(instructionAdaptor);
             } else {
                 Toast.makeText(this, "Failed to load recipe", Toast.LENGTH_SHORT).show();
                 finish();
@@ -104,6 +138,23 @@ public class DetailsActivity extends AppCompatActivity {
 
 
     }
+
+    private TextView makeIngredientTextView(String text, boolean isLeft) {
+        TextView tv = new TextView(this);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        params.setMargins(4, 4, 4, 4);
+        tv.setLayoutParams(params);
+        tv.setText("• " + text);
+        tv.setTextSize(14);
+        tv.setTextColor(Color.BLACK);
+        tv.setGravity(Gravity.START);
+        if (!isLeft) {
+            tv.setPadding(32, 0, 0, 0);
+        }
+        return tv;
+    }
+
+
 
 
 }

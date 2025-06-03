@@ -3,33 +3,27 @@ package com.example.dishcovery.adaptors;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.dishcovery.R;
-import com.example.dishcovery.models.InstructionStep;
 
 import java.util.List;
 
-public class InstructionAdaptor extends RecyclerView.Adapter<InstructionAdaptor.InstructionViewHolder> {
+public class InstructionAdaptor extends RecyclerView.Adapter<InstructionAdaptor.ViewHolder> {
+    private List<String> instructions;
 
-    private List<InstructionStep> steps;
-
-    public InstructionAdaptor(List<InstructionStep> steps) {
-        this.steps = steps;
+    public InstructionAdaptor(List<String> instructions) {
+        this.instructions = instructions;
     }
 
-    public static class InstructionViewHolder extends RecyclerView.ViewHolder {
-        ImageView imgStep;
-        TextView tvStepNumber;
-        TextView tvStepDescription;
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        TextView tvStepNumber, tvStepDescription;
 
-        public InstructionViewHolder(@NonNull View itemView) {
+        public ViewHolder(View itemView) {
             super(itemView);
-            imgStep = itemView.findViewById(R.id.imgStep);
             tvStepNumber = itemView.findViewById(R.id.tvStepNumber);
             tvStepDescription = itemView.findViewById(R.id.tvStepDescription);
         }
@@ -37,22 +31,20 @@ public class InstructionAdaptor extends RecyclerView.Adapter<InstructionAdaptor.
 
     @NonNull
     @Override
-    public InstructionViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.instruction_details, parent, false);
-        return new InstructionViewHolder(view);
+        return new ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull InstructionViewHolder holder, int position) {
-        InstructionStep step = steps.get(position);
-        holder.tvStepNumber.setText(step.getStepNumber() + ".");
-        holder.tvStepDescription.setText(step.getDescription());
-        holder.imgStep.setImageResource(step.getImageResId());
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        holder.tvStepNumber.setText("Step " + (position + 1) + ".");
+        holder.tvStepDescription.setText(instructions.get(position));
     }
 
     @Override
     public int getItemCount() {
-        return steps.size();
+        return instructions.size();
     }
 }

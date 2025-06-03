@@ -126,7 +126,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
             <TextView
                 android:id="@+id/tvIngredientsLabel"
                 android:layout_width="0dp"
@@ -145,36 +146,12 @@
                 android:textColor="@android:color/holo_orange_dark" />
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="8dp" />
-
         <!-- Ingredient List -->
         <LinearLayout
+            android:id="@+id/ingredientsList"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 2 cups" android:textSize="14sp" android:textColor="@android:color/black"/>
-                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Korean rice cakes" android:textSize="14sp" android:textColor="@android:color/black"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
-                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 1½ cups" android:textSize="14sp" android:textColor="@android:color/black"/>
-                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Fish cakes (optional)" android:textSize="14sp" android:textColor="@android:color/black"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
-                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 2½ cups" android:textSize="14sp" android:textColor="@android:color/black"/>
-                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Water or anchovy broth" android:textSize="14sp" android:textColor="@android:color/black"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
-                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• 2 tbsp" android:textSize="14sp" android:textColor="@android:color/black"/>
-                <TextView android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="Gochujang (Korean red chili paste)" android:textSize="14sp" android:textColor="@android:color/black"/>
-            </LinearLayout>
-        </LinearLayout>
+            android:orientation="vertical" />
     </LinearLayout>
 
     <!-- Instructions Title -->
@@ -195,18 +172,21 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvInstructions"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="72dp"
         android:clipToPadding="false"
-        android:padding="12dp"
+
         app:layout_constraintTop_toBottomOf="@id/tvInstructionsLabel"
+        app:layout_constraintBottom_toBottomOf="@+id/taskbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/instruction_details" />
 
     <include
         layout="@layout/taskbar"
+        android:id="@+id/taskbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent" />
