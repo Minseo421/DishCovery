@@ -24,21 +24,19 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Main Image -->
-    <ImageView
-        android:id="@+id/imgRecipe"
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/imagePager"
         android:layout_width="0dp"
         android:layout_height="200dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/tteokbokki"
-        android:contentDescription="Recipe image"
         android:layout_marginTop="12dp"
-        android:background="@drawable/rounded_image_shape"
-        android:outlineProvider="background"
-        android:elevation="4dp"
-        android:layout_marginHorizontal="10dp"
         app:layout_constraintTop_toBottomOf="@id/tvRecipeTitle"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:background="@drawable/tteokbokki"
+        android:background="@drawable/rounded_image_shape"
+        android:elevation="4dp"
+        />
+
 
     <!-- Difficulty & Time Overlay -->
     <LinearLayout
@@ -48,7 +46,7 @@
         android:orientation="horizontal"
         android:layout_marginBottom="16dp"
         android:elevation="8dp"
-        app:layout_constraintBottom_toBottomOf="@id/imgRecipe"
+        app:layout_constraintBottom_toBottomOf="@id/imagePager"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -117,7 +115,7 @@
         android:layout_marginTop="16dp"
         android:layout_marginHorizontal="10dp"
 
-        app:layout_constraintTop_toBottomOf="@id/imgRecipe"
+        app:layout_constraintTop_toBottomOf="@id/imagePager"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 

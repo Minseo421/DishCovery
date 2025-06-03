@@ -16,8 +16,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.dishcovery.adaptors.FirestoreAdaptor;
+import com.example.dishcovery.adaptors.ImagePagerAdaptor;
 import com.example.dishcovery.adaptors.InstructionAdaptor;
 import com.example.dishcovery.models.InstructionStep;
 import com.example.dishcovery.databinding.ActivityDetailsBinding;
@@ -69,15 +71,20 @@ public class DetailsActivity extends AppCompatActivity {
                 binding.tvRecipeTitle.setText(recipe.getName());
                 binding.tvRecipeDifficulty.setText(recipe.getDifficulty().substring(0, 1).toUpperCase() + recipe.getDifficulty().substring(1));
                 binding.tvRecipeTime.setText(recipe.getTime() + " mins");
-                String fullName = recipe.getImageNames().get(0);
+                List<String> imageNames = recipe.getImageNames();
+                List<Integer> imageResIds = new ArrayList<>();
 
-                String baseName = fullName;
-                int dotIndex = fullName.lastIndexOf('.');
-                if (dotIndex > 0) {
-                    baseName = fullName.substring(0, dotIndex);
+                for (String name : imageNames) {
+                    String baseName = name.contains(".") ? name.substring(0, name.lastIndexOf('.')) : name;
+                    int resId = getResources().getIdentifier(baseName, "drawable", getPackageName());
+                    if (resId != 0) {
+                        imageResIds.add(resId);
+                    }
                 }
-                int drawableId = getResources().getIdentifier(baseName, "drawable", getPackageName());
-                binding.imgRecipe.setImageResource(drawableId);
+
+                ImagePagerAdaptor pagerAdapter = new ImagePagerAdaptor(this, imageResIds);
+                binding.imagePager.setAdapter(pagerAdapter);
+
 
                 List<String> ingredients = recipe.getIngredients();
 
@@ -102,9 +109,6 @@ public class DetailsActivity extends AppCompatActivity {
 
                     binding.ingredientsBox.addView(row);
                 }
-
-
-
                 binding.rvInstructions.setLayoutManager(new LinearLayoutManager(this));
                 InstructionAdaptor instructionAdaptor = new InstructionAdaptor(recipe.getSteps());
                 binding.rvInstructions.setAdapter(instructionAdaptor);
@@ -112,19 +116,6 @@ public class DetailsActivity extends AppCompatActivity {
                 Toast.makeText(this, "Failed to load recipe", Toast.LENGTH_SHORT).show();
                 finish();
             }
-
-            binding.tvRecipeTitle.setText(recipe.getName());
-            binding.tvRecipeDifficulty.setText(recipe.getDifficulty().substring(0, 1).toUpperCase() + recipe.getDifficulty().substring(1));
-            binding.tvRecipeTime.setText(recipe.getTime() + " mins");
-            String fullName = recipe.getImageNames().get(0);
-
-            String baseName = fullName;
-            int dotIndex = fullName.lastIndexOf('.');
-            if (dotIndex > 0) {
-                baseName = fullName.substring(0, dotIndex);
-            }
-            int drawableId = getResources().getIdentifier(baseName, "drawable", getPackageName());
-            binding.imgRecipe.setImageResource(drawableId);
         });
 
         findViewById(R.id.btnHome).setOnClickListener(v ->
