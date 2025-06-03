@@ -98,8 +98,11 @@ public class ListActivity extends AppCompatActivity {
                             binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
                             binding.rvResults.setVisibility(android.view.View.GONE);
                         } else {
-                            adapter = new RecipeAdaptor(likedRecipes);
+                            recipeList = likedRecipes;
+                            Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
+                            adapter = new RecipeAdaptor(recipeList);
                             binding.rvResults.setAdapter(adapter);
+                            setupSorting();
                             binding.rvResults.setVisibility(android.view.View.VISIBLE);
                         }
                     }
@@ -128,50 +131,10 @@ public class ListActivity extends AppCompatActivity {
             firestore.loadRecipes(categoryId, recipes -> {
                 binding.rvResults.setVisibility(android.view.View.VISIBLE);
                 recipeList = new ArrayList<>(recipes);
-                adapter = new RecipeAdaptor(recipes);
-                binding.rvResults.setAdapter(adapter);
-            });
-            binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alphabet);
-            binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
-            binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
-
-            binding.btnSortAlphabet.setOnClickListener(v -> {
-                binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alphabet);
-                binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
-                binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
-
                 Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
-                adapter.setRecipes(recipeList);
-            });
-
-            binding.btnSortDifficulty.setOnClickListener(v -> {
-                binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alphabet);
-                binding.btnSortDifficulty.setImageResource(R.drawable.o_selected_difficulty);
-                binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
-
-                Collections.sort(recipeList, Comparator.comparingInt(r -> {
-                    String d = r.getDifficulty().toLowerCase();
-                    switch (d) {
-                        case "easy":
-                            return 1;
-                        case "medium":
-                            return 2;
-                        case "hard":
-                            return 3;
-                        default:
-                            return 4;
-                    }
-                }));
-                adapter.setRecipes(recipeList);
-            });
-
-            binding.btnSortTime.setOnClickListener(v -> {
-                binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alphabet);
-                binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
-                binding.btnSortTime.setImageResource(R.drawable.o_selected_time);
-
-                Collections.sort(recipeList, Comparator.comparingInt(Recipe::getTime));
-                adapter.setRecipes(recipeList);
+                adapter = new RecipeAdaptor(recipeList);
+                binding.rvResults.setAdapter(adapter);
+                setupSorting();
             });
 
         } else {
@@ -222,9 +185,54 @@ public class ListActivity extends AppCompatActivity {
                 binding.rvResults.setVisibility(android.view.View.GONE);
             } else {
                 binding.rvResults.setVisibility(android.view.View.VISIBLE);
-                adapter = new RecipeAdaptor(results);
+                recipeList = results;
+                Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
+                adapter = new RecipeAdaptor(recipeList);
                 binding.rvResults.setAdapter(adapter);
+                setupSorting();
+
             }
         });
     }
+
+    private void setupSorting() {
+        binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alphabet);
+        binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+        binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+
+        binding.btnSortAlphabet.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.o_selected_alphabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+
+            Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
+            adapter.setRecipes(recipeList);
+        });
+
+        binding.btnSortDifficulty.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alphabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.o_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.x_selected_time);
+
+            Collections.sort(recipeList, Comparator.comparingInt(r -> {
+                switch (r.getDifficulty().toLowerCase()) {
+                    case "easy": return 1;
+                    case "medium": return 2;
+                    case "hard": return 3;
+                    default: return 4;
+                }
+            }));
+            adapter.setRecipes(recipeList);
+        });
+
+        binding.btnSortTime.setOnClickListener(v -> {
+            binding.btnSortAlphabet.setImageResource(R.drawable.x_selected_alphabet);
+            binding.btnSortDifficulty.setImageResource(R.drawable.x_selected_difficulty);
+            binding.btnSortTime.setImageResource(R.drawable.o_selected_time);
+
+            Collections.sort(recipeList, Comparator.comparingInt(Recipe::getTime));
+            adapter.setRecipes(recipeList);
+        });
+    }
+
 }
