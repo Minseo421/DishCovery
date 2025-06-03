@@ -16,10 +16,16 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityListBinding;
+import com.example.dishcovery.models.Recipe;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ListActivity extends AppCompatActivity {
     public static final String EXTRA_CATEGORY_ID   = "categoryId";
     public static final String EXTRA_CATEGORY_NAME = "categoryName";
+    public static final String EXTRA_LIKED_MODE = "likedMode";
+
 
     private RecipeAdaptor adapter;
     private String categoryId;
@@ -44,11 +50,61 @@ public class ListActivity extends AppCompatActivity {
                 });
 
         Intent intent = getIntent();
+        boolean likedMode = intent.getBooleanExtra(EXTRA_LIKED_MODE, false);
         categoryId = intent.getStringExtra(EXTRA_CATEGORY_ID);
         categoryName = intent.getStringExtra(EXTRA_CATEGORY_NAME);
         String query = intent.getStringExtra("searchQuery");
 
         firestore = new FirestoreAdaptor();
+
+        findViewById(R.id.btnHome).setOnClickListener(v ->
+                startActivity(new Intent(this, MainActivity.class)));
+
+        findViewById(R.id.btnLiked).setOnClickListener(v -> {
+            Intent i = new Intent(this, ListActivity.class);
+            i.putExtra(ListActivity.EXTRA_LIKED_MODE, true);
+            startActivity(i);
+        });
+
+        if (likedMode) {
+            binding.categoryLabel.setText("Liked Recipes");
+
+            binding.rvResults.setLayoutManager(
+                    new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            );
+
+            List<String> likedIds = new ArrayList<>(LikedRecipesManager.getAll(this));
+            List<Recipe> likedRecipes = new ArrayList<>();
+
+            if (likedIds.isEmpty()) {
+                binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
+                binding.rvResults.setVisibility(android.view.View.GONE);
+                return;
+            }
+
+            final int total = likedIds.size();
+            final int[] loaded = {0};
+
+            for (String id : likedIds) {
+                firestore.getRecipeById(id, recipe -> {
+                    loaded[0]++;
+                    if (recipe != null) likedRecipes.add(recipe);
+
+                    if (loaded[0] == total) {
+                        if (likedRecipes.isEmpty()) {
+                            binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
+                            binding.rvResults.setVisibility(android.view.View.GONE);
+                        } else {
+                            adapter = new RecipeAdaptor(likedRecipes);
+                            binding.rvResults.setAdapter(adapter);
+                            binding.rvResults.setVisibility(android.view.View.VISIBLE);
+                        }
+                    }
+                });
+            }
+
+            return;
+        }
 
         if (query != null) {
             validateQuery(query);
@@ -76,9 +132,6 @@ public class ListActivity extends AppCompatActivity {
             finish();
             return;
         }
-
-        findViewById(R.id.btnHome).setOnClickListener(v ->
-                startActivity(new Intent(this, MainActivity.class)));
 
     }
 

@@ -96,6 +96,12 @@ public class DetailsActivity extends AppCompatActivity {
         findViewById(R.id.btnHome).setOnClickListener(v ->
                 startActivity(new Intent(this, MainActivity.class)));
 
+        findViewById(R.id.btnLiked).setOnClickListener(v -> {
+            Intent i = new Intent(this, ListActivity.class);
+            i.putExtra(ListActivity.EXTRA_LIKED_MODE, true);
+            startActivity(i);
+        });
+
 
     }
 
