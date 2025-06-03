@@ -30,8 +30,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
     }
 
     public void setRecipes(List<Recipe> newList) {
-        recipes.clear();
-        recipes.addAll(newList);
+        this.recipes = new ArrayList<>(newList);
         notifyDataSetChanged();
     }
 

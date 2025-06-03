@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:minHeight="0dp"
             android:minWidth="0dp"
-            android:src="@drawable/x_selected_alpabet"
+            android:src="@drawable/x_selected_alphabet"
             android:background="@null"
             android:scaleType="fitCenter"
             android:adjustViewBounds="true"
