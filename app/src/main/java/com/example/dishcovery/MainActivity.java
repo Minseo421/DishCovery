@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
                     public boolean onQueryTextSubmit(String query) {
                         binding.searchBar.clearFocus();
 
-                        Intent i = new Intent(MainActivity.this, SearchActivity.class);
+                        Intent i = new Intent(MainActivity.this, ListActivity.class);
                         i.putExtra("searchQuery", query);
                         startActivity(i);
                         return true;
@@ -98,6 +98,14 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
 
+        findViewById(R.id.btnHome).setOnClickListener(v ->
+                startActivity(new Intent(this, MainActivity.class)));
+
+        findViewById(R.id.btnLiked).setOnClickListener(v -> {
+            Intent intent = new Intent(this, ListActivity.class);
+            intent.putExtra(ListActivity.EXTRA_LIKED_MODE, true);
+            startActivity(intent);
+        });
     }
 
     private void openCategory(String categoryName, String categoryId) {

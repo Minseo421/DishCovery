@@ -13,23 +13,29 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="8dp">
+            
+            <androidx.cardview.widget.CardView
+                android:id="@+id/recipecard"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp">
 
-        <ImageView
-            android:id="@+id/imgRecipe"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_launcher_background" />
+                <ImageView
+                    android:id="@+id/imgRecipe"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/dishcovery"/>
+            </androidx.cardview.widget.CardView>
 
         <TextView
             android:id="@+id/tvRecipeTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@+id/imgRecipe"
-            android:layout_marginHorizontal="30dp"
-            android:layout_marginTop="28dp"
+            android:layout_toRightOf="@+id/recipecard"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="15dp"
             android:textColor="#FF9C22"
             android:text="Dish Name"
             android:textSize="17sp"
@@ -38,10 +44,10 @@
             <TextView
                 android:id="@+id/tvRecipeDescription"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_toRightOf="@+id/imgRecipe"
+                android:layout_height="70dp"
+                android:layout_toRightOf="@+id/recipecard"
                 android:layout_below="@+id/tvRecipeTitle"
-                android:layout_marginHorizontal="30dp"
+                android:layout_marginHorizontal="10dp"
                 android:layout_marginTop="13dp"
                 android:textColor="@color/black"
                 android:text="This is a description of the dish."
@@ -54,9 +60,9 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:background="@drawable/bg_difficulty_bar"
-                android:layout_toEndOf="@+id/imgRecipe"
-                android:layout_alignBottom="@+id/imgRecipe"
-                android:layout_marginStart="30dp"
+                android:layout_toEndOf="@+id/recipecard"
+                android:layout_alignBottom="@+id/recipecard"
+                android:layout_marginStart="10dp"
                 android:layout_marginTop="13dp">
                 <ImageView
                     android:layout_width="14dp"
@@ -81,7 +87,7 @@
                 android:orientation="horizontal"
                 android:background="@drawable/bg_difficulty_bar"
                 android:layout_toEndOf="@+id/recipeDifficulty"
-                android:layout_alignBottom="@+id/imgRecipe"
+                android:layout_alignBottom="@+id/recipecard"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="13dp">
                 <ImageView
@@ -109,15 +115,13 @@
                 android:background="@drawable/bg_difficulty_bar"
                 android:layout_toEndOf="@+id/recipeTime"
                 android:layout_alignBottom="@+id/recipeDifficulty"
-                android:layout_marginStart="5dp">
+                android:layout_marginStart="5dp"
+                android:padding="2.5dp">
 
                 <ImageView
                     android:id="@+id/imgLike"
                     android:layout_width="14dp"
                     android:layout_height="14dp"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="3dp"
-                    android:layout_marginTop="3dp"
                     android:src="@drawable/empty_like"/>
 
             </LinearLayout>
