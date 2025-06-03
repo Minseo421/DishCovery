@@ -33,7 +33,6 @@
         android:contentDescription="Recipe image"
         android:layout_marginTop="12dp"
         android:background="@drawable/rounded_image_shape"
-        android:clipToOutline="true"
         android:outlineProvider="background"
         android:elevation="4dp"
         android:layout_marginHorizontal="10dp"
