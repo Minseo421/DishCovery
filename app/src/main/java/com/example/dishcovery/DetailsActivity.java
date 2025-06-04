@@ -76,6 +76,7 @@ public class DetailsActivity extends AppCompatActivity {
         firestore.getRecipeById(recipeId, recipe -> {
             if (recipe != null) {
                 binding.tvRecipeTitle.setText(recipe.getName());
+                binding.tvRecipeDescription.setText(recipe.getDescription());
                 binding.tvRecipeDifficulty.setText(recipe.getDifficulty().substring(0, 1).toUpperCase() + recipe.getDifficulty().substring(1));
                 binding.tvRecipeTime.setText(recipe.getTime() + " mins");
                 List<String> imageNames = recipe.getImageNames();
