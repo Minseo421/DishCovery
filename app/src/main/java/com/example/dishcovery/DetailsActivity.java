@@ -71,6 +71,8 @@ public class DetailsActivity extends AppCompatActivity {
 
         firestore = new FirestoreAdaptor();
 
+        firestore.updateViews(recipeId);
+
         firestore.getRecipeById(recipeId, recipe -> {
             if (recipe != null) {
                 binding.tvRecipeTitle.setText(recipe.getName());

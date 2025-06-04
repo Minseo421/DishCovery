@@ -37,6 +37,7 @@ android {
 }
 
 dependencies {
+    implementation ("com.google.android.material:material:1.12.0") // Use the latest version
     implementation(platform("com.google.firebase:firebase-bom:33.14.0"))
     implementation(libs.appcompat)
     implementation(libs.material)

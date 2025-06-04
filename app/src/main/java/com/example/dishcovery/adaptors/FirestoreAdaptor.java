@@ -4,6 +4,7 @@ import android.util.Log;
 
 import com.example.dishcovery.models.Recipe;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 
@@ -145,5 +146,11 @@ import java.util.function.Consumer;
                         Log.e(TAG, "loadTopPicks: failed", e);
                         callback.accept(Collections.emptyList());
                     });
+        }
+
+        public void updateViews(String recipeId) {
+            db.collection("recipes")
+                    .document(recipeId)
+                    .update("views", FieldValue.increment(1));
         }
     }
