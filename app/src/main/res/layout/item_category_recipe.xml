@@ -28,6 +28,28 @@
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/dishcovery"/>
+
+                <LinearLayout
+                    android:id="@+id/like"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_circle"
+                    android:orientation="vertical"
+                    android:padding="2.5dp"
+                    android:layout_marginTop="115dp"
+                    android:paddingStart="5dp">
+
+                    <ImageView
+                        android:id="@+id/imgLike"
+                        android:layout_width="18dp"
+                        android:layout_height="19dp"
+                        android:layout_marginTop="3dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/empty_like" />
+
+                </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
         <TextView
@@ -106,25 +128,6 @@
                     android:textSize="14sp"
                     android:text="Time"
                     android:textColor="#FF9C22"/>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/like"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:background="@drawable/bg_difficulty_bar"
-                android:layout_toEndOf="@+id/recipeTime"
-                android:layout_alignBottom="@+id/recipeDifficulty"
-                android:layout_marginStart="5dp"
-                android:padding="2.5dp">
-
-                <ImageView
-                    android:id="@+id/imgLike"
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:src="@drawable/empty_like"/>
-
             </LinearLayout>
 
         </RelativeLayout>

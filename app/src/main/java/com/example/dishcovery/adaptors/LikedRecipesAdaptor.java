@@ -1,4 +1,4 @@
-package com.example.dishcovery;
+package com.example.dishcovery.adaptors;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import java.util.HashSet;
 import java.util.Set;
 
-public class LikedRecipesManager {
+public class LikedRecipesAdaptor {
     private static final String PREF_NAME = "liked_recipes_prefs";
     private static final String KEY_LIKED_IDS = "liked_ids";
 

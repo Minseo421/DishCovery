@@ -7,13 +7,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.dishcovery.DetailsActivity;
-import com.example.dishcovery.LikedRecipesManager;
 import com.example.dishcovery.models.Recipe;
 import com.example.dishcovery.R;
 
@@ -67,7 +65,7 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
         }
 
         // Sync like state with SharedPreferences
-        boolean liked = LikedRecipesManager.isLiked(context, recipeId);
+        boolean liked = LikedRecipesAdaptor.isLiked(context, recipeId);
         r.setLiked(liked);
         holder.imgLike.setImageResource(liked ? R.drawable.filled_like : R.drawable.empty_like);
 
@@ -76,10 +74,10 @@ public class RecipeAdaptor extends RecyclerView.Adapter<RecipeAdaptor.ViewHolder
             r.setLiked(newLikedState);
 
             if (newLikedState) {
-                LikedRecipesManager.like(context, recipeId);
+                LikedRecipesAdaptor.like(context, recipeId);
                 holder.imgLike.setImageResource(R.drawable.filled_like);
             } else {
-                LikedRecipesManager.unlike(context, recipeId);
+                LikedRecipesAdaptor.unlike(context, recipeId);
                 holder.imgLike.setImageResource(R.drawable.empty_like);
             }
         });

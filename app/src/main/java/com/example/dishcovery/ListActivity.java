@@ -1,6 +1,5 @@
 package com.example.dishcovery;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
@@ -14,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.dishcovery.adaptors.FirestoreAdaptor;
+import com.example.dishcovery.adaptors.LikedRecipesAdaptor;
 import com.example.dishcovery.adaptors.RecipeAdaptor;
 import com.example.dishcovery.databinding.ActivityListBinding;
 import com.example.dishcovery.models.Recipe;
@@ -69,46 +69,8 @@ public class ListActivity extends AppCompatActivity {
             startActivity(i);
         });
 
-        if (likedMode) {
-            binding.categoryLabel.setText("Liked Recipes");
-
-            binding.rvResults.setLayoutManager(
-                    new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-            );
-
-            List<String> likedIds = new ArrayList<>(LikedRecipesManager.getAll(this));
-            List<Recipe> likedRecipes = new ArrayList<>();
-
-            if (likedIds.isEmpty()) {
-                binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
-                binding.rvResults.setVisibility(android.view.View.GONE);
-                return;
-            }
-
-            final int total = likedIds.size();
-            final int[] loaded = {0};
-
-            for (String id : likedIds) {
-                firestore.getRecipeById(id, recipe -> {
-                    loaded[0]++;
-                    if (recipe != null) likedRecipes.add(recipe);
-
-                    if (loaded[0] == total) {
-                        if (likedRecipes.isEmpty()) {
-                            binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
-                            binding.rvResults.setVisibility(android.view.View.GONE);
-                        } else {
-                            recipeList = likedRecipes;
-                            Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
-                            adapter = new RecipeAdaptor(recipeList);
-                            binding.rvResults.setAdapter(adapter);
-                            setupSorting();
-                            binding.rvResults.setVisibility(android.view.View.VISIBLE);
-                        }
-                    }
-                });
-            }
-
+        if(likedMode){
+            LikedMode();
             return;
         }
 
@@ -234,5 +196,48 @@ public class ListActivity extends AppCompatActivity {
             adapter.setRecipes(recipeList);
         });
     }
+
+    public void LikedMode(){
+            binding.categoryLabel.setText("Liked Recipes");
+
+            binding.rvResults.setLayoutManager(
+                    new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            );
+
+            List<String> likedIds = new ArrayList<>(LikedRecipesAdaptor.getAll(this));
+            List<Recipe> likedRecipes = new ArrayList<>();
+
+            if (likedIds.isEmpty()) {
+                binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
+                binding.rvResults.setVisibility(android.view.View.GONE);
+                return;
+            }
+
+            final int total = likedIds.size();
+            final int[] loaded = {0};
+
+            for (String id : likedIds) {
+                firestore.getRecipeById(id, recipe -> {
+                    loaded[0]++;
+                    if (recipe != null) likedRecipes.add(recipe);
+
+                    if (loaded[0] == total) {
+                        if (likedRecipes.isEmpty()) {
+                            binding.imgNoResults.setVisibility(android.view.View.VISIBLE);
+                            binding.rvResults.setVisibility(android.view.View.GONE);
+                        } else {
+                            recipeList = likedRecipes;
+                            Collections.sort(recipeList, Comparator.comparing(Recipe::getName, String.CASE_INSENSITIVE_ORDER));
+                            adapter = new RecipeAdaptor(recipeList);
+                            binding.rvResults.setAdapter(adapter);
+                            setupSorting();
+                            binding.rvResults.setVisibility(android.view.View.VISIBLE);
+                        }
+                    }
+                });
+            }
+
+    }
+
 
 }
