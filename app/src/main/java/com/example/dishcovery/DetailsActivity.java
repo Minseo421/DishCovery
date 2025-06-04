@@ -21,6 +21,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.example.dishcovery.adaptors.FirestoreAdaptor;
 import com.example.dishcovery.adaptors.ImagePagerAdaptor;
 import com.example.dishcovery.adaptors.InstructionAdaptor;
+import com.example.dishcovery.adaptors.LikedRecipesAdaptor;
 import com.example.dishcovery.models.InstructionStep;
 import com.example.dishcovery.databinding.ActivityDetailsBinding;
 import com.example.dishcovery.models.Recipe;
@@ -105,6 +106,19 @@ public class DetailsActivity extends AppCompatActivity {
                 });
                 binding.fullscreenOverlay.setOnClickListener(v -> hideFullscreenOverlay());
 
+                boolean isLiked = LikedRecipesAdaptor.isLiked(this, recipe.getId());
+                updateLikeButton(isLiked);
+
+                binding.imgLike.setOnClickListener(v -> {
+                    boolean nowLiked = !LikedRecipesAdaptor.isLiked(this, recipe.getId());
+                    if (nowLiked) {
+                        LikedRecipesAdaptor.like(this, recipe.getId());
+                    } else {
+                        LikedRecipesAdaptor.unlike(this, recipe.getId());
+                    }
+                    updateLikeButton(nowLiked);
+                });
+
                 List<String> ingredients = recipe.getIngredients();
 
                 for (int i = 0; i < ingredients.size(); i += 2) {
@@ -180,4 +194,13 @@ public class DetailsActivity extends AppCompatActivity {
     private void hideFullscreenOverlay() {
         binding.fullscreenOverlay.setVisibility(View.GONE);
     }
+
+    private void updateLikeButton(boolean liked) {
+        if (liked) {
+            binding.imgLike.setImageResource(R.drawable.filled_like);
+        } else {
+            binding.imgLike.setImageResource(R.drawable.empty_like);
+        }
+    }
+
 }

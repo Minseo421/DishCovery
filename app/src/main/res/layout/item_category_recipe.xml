@@ -31,20 +31,23 @@
 
                 <LinearLayout
                     android:id="@+id/like"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginStart="5dp"
                     android:background="@drawable/bg_circle"
                     android:orientation="vertical"
                     android:padding="2.5dp"
-                    android:layout_marginTop="115dp"
-                    android:paddingStart="5dp">
+                    android:layout_marginTop="98dp"
+                    android:paddingStart="5dp"
+                    android:gravity="center"
+                    >
 
                     <ImageView
                         android:id="@+id/imgLike"
-                        android:layout_width="18dp"
-                        android:layout_height="19dp"
-                        android:layout_marginTop="3dp"
+                        android:layout_width="29dp"
+                        android:layout_height="30dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginRight="2dp"
                         android:scaleType="centerCrop"
                         android:src="@drawable/empty_like" />
 
