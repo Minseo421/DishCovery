@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import android.widget.TextView;
@@ -106,6 +107,37 @@ public class DetailsActivity extends AppCompatActivity {
                 });
                 binding.fullscreenOverlay.setOnClickListener(v -> hideFullscreenOverlay());
 
+                LinearLayout imageIndicatorLayout = binding.imageIndicatorLayout;
+                imageIndicatorLayout.removeAllViews();
+
+                ImageView[] dots = new ImageView[imageResIds.size()];
+                for (int i = 0; i < dots.length; i++) {
+                    dots[i] = new ImageView(this);
+                    dots[i].setImageResource(R.drawable.dot_inactive);
+                    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                    );
+                    params.setMargins(8, 0, 8, 0);
+                    dots[i].setLayoutParams(params);
+                    imageIndicatorLayout.addView(dots[i]);
+                }
+                dots[0].setImageResource(R.drawable.dot_active);
+
+                binding.imagePager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+                    @Override
+                    public void onPageSelected(int position) {
+                        currentImagePosition = position;
+                        for (int i = 0; i < dots.length; i++) {
+                            dots[i].setImageResource(i == position
+                                    ? R.drawable.dot_active
+                                    : R.drawable.dot_inactive);
+                        }
+                    }
+                });
+
+
+
                 boolean isLiked = LikedRecipesAdaptor.isLiked(this, recipe.getId());
                 updateLikeButton(isLiked);
 
@@ -184,8 +216,35 @@ public class DetailsActivity extends AppCompatActivity {
         ViewPager2 fullscreenPager = findViewById(R.id.fullscreenPager);
         fullscreenPager.setAdapter(new ImagePagerAdaptor(this, imageResIds, v -> hideFullscreenOverlay()));
 
-        // Set to current image from main pager
         fullscreenPager.setCurrentItem(currentImagePosition, false);
+
+        LinearLayout dotLayout = findViewById(R.id.fullscreenDotIndicator);
+        dotLayout.removeAllViews();
+
+        ImageView[] fullscreenDots = new ImageView[imageResIds.size()];
+        for (int i = 0; i < fullscreenDots.length; i++) {
+            fullscreenDots[i] = new ImageView(this);
+            fullscreenDots[i].setImageResource(R.drawable.dot_inactive);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(8, 0, 8, 0);
+            fullscreenDots[i].setLayoutParams(params);
+            dotLayout.addView(fullscreenDots[i]);
+        }
+        fullscreenDots[currentImagePosition].setImageResource(R.drawable.dot_active);
+
+        fullscreenPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                for (int i = 0; i < fullscreenDots.length; i++) {
+                    fullscreenDots[i].setImageResource(i == position
+                            ? R.drawable.dot_active
+                            : R.drawable.dot_inactive);
+                }
+            }
+        });
 
         binding.fullscreenOverlay.bringToFront();
         binding.fullscreenOverlay.setVisibility(View.VISIBLE);
