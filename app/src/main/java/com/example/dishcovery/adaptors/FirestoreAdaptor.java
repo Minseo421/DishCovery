@@ -4,6 +4,7 @@ import android.util.Log;
 
 import com.example.dishcovery.models.Recipe;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldPath;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
@@ -122,6 +123,33 @@ import java.util.function.Consumer;
                     .addOnFailureListener(e -> {
                         Log.e(TAG, "getRecipeById: failed", e);
                         callback.accept(null);
+                    });
+        }
+
+        public void getRecipesByIds(@NonNull List<String> ids,
+                                    @NonNull Consumer<List<Recipe>> callback) {
+            if (ids == null || ids.isEmpty()) {
+                callback.accept(Collections.emptyList());
+                return;
+            }
+
+            db.collection("recipes")
+                    .whereIn(FieldPath.documentId(), ids)
+                    .get()
+                    .addOnSuccessListener(querySnapshot -> {
+                        List<Recipe> recipes = new ArrayList<>();
+                        for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                            Recipe r = doc.toObject(Recipe.class);
+                            if (r != null) {
+                                r.setId(doc.getId());
+                                recipes.add(r);
+                            }
+                        }
+                        callback.accept(recipes);
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e(TAG, "getRecipesByIds: failed", e);
+                        callback.accept(Collections.emptyList());
                     });
         }
 
