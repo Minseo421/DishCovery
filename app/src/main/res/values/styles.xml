@@ -1,0 +1,14 @@
+<!-- res/values/styles.xml -->
+<resources>
+    <!-- Step 1: Define a style that holds your enter/exit anim. -->
+    <style name="MyActivityWindowAnimation">
+        <!-- Animation for when this window (Activity) enters -->
+        <item name="android:activityOpenEnterAnimation">@anim/slide_fade_in</item>
+        <!-- Animation for when this window (Activity) exits (e.g. finish()) -->
+        <item name="android:activityOpenExitAnimation">@anim/slide_fade_out</item>
+
+        <!-- Animation for when the *previous* window re‐appears (e.g. Back pressed) -->
+        <item name="android:activityCloseEnterAnimation">@anim/reverse_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/reverse_fade_out</item>
+    </style>
+</resources>
