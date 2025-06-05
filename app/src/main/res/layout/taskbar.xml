@@ -7,26 +7,29 @@
     android:clickable="true"
     android:focusable="true">
 
+    <!-- HOME -->
     <LinearLayout
         android:id="@+id/btnHome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginStart="80dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnHistory"
+        app:layout_constraintHorizontal_bias="0.25">
 
         <ImageView
             android:id="@+id/imgHomeIcon"
             android:layout_width="48dp"
             android:layout_height="30dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:src="@drawable/logo" />
 
         <TextView
             android:layout_width="48dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="6dp"
             android:text="Home"
             android:textSize="14sp"
             android:textColor="@color/black"
@@ -34,26 +37,59 @@
             android:textAlignment="center" />
     </LinearLayout>
 
+    <!-- HISTORY -->
+    <LinearLayout
+        android:id="@+id/btnHistory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5">
+
+        <ImageView
+            android:id="@+id/imgHistoryIcon"
+            android:layout_width="48dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="6dp"
+            android:src="@drawable/history_icon" />
+
+        <TextView
+            android:layout_width="48dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="History"
+            android:textSize="14sp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:textAlignment="center" />
+    </LinearLayout>
+
+    <!-- LIKED -->
     <LinearLayout
         android:id="@+id/btnLiked"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginEnd="80dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnHistory"
+        app:layout_constraintHorizontal_bias="0.75">
 
         <ImageView
             android:id="@+id/imgLikedIcon"
             android:layout_width="48dp"
             android:layout_height="30dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:src="@drawable/filled_like" />
 
         <TextView
             android:layout_width="48dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="6dp"
             android:text="Liked"
             android:textSize="14sp"
             android:textColor="@color/black"
