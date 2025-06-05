@@ -111,36 +111,6 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-//        binding.rvTopPicks.addOnScrollListener(new RecyclerView.OnScrollListener() {
-//            @Override
-//            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-//                super.onScrolled(recyclerView, dx, dy);
-//                // Get the total scroll offset
-//                int scrollY = getRecyclerViewScrollY(recyclerView);
-//                // Choose a scroll distance for full shrink
-//                int maxScroll = 200; // adjust as needed
-//
-//                // Calculate the fraction scrolled (0.0 = top, 1.0 = fully scrolled)
-//                float fraction = Math.min(1f, scrollY / (float) maxScroll);
-//
-//                // Shrink and fade out
-//                float scale = 1f - 0.3f * fraction; // shrink to 70%
-//                float alpha = 1f - fraction; // fade out to 0
-//
-//                binding.logo.animate().scaleX(scale).scaleY(scale).alpha(alpha).setDuration(0).start();
-//
-//                binding.searchBar.animate().scaleX(scale).scaleY(scale).alpha(alpha).setDuration(0).start();
-//
-//                binding.cats.animate().scaleX(scale).scaleY(scale).alpha(alpha).setDuration(0).start();
-//
-////                 Optionally, set them View.GONE when alpha==0, VISIBLE otherwise
-//                int visibility = (alpha == 0f) ? View.GONE : View.VISIBLE;
-//                binding.logo.setVisibility(visibility);
-//                binding.searchBar.setVisibility(visibility);
-//                binding.cats.setVisibility(visibility);
-//            }
-//        });
-
     }
 
     private void openCategory(String categoryName, String categoryId) {
@@ -157,14 +127,5 @@ public class MainActivity extends AppCompatActivity {
         i.putExtra(ListActivity.EXTRA_CATEGORY_NAME, categoryName);
         startActivity(i);
     }
-
-//    public static int getRecyclerViewScrollY(RecyclerView recyclerView) {
-//        View c = recyclerView.getChildAt(0);
-//        if (c == null) return 0;
-//        RecyclerView.LayoutManager lm = recyclerView.getLayoutManager();
-//        int firstVisible = ((LinearLayoutManager) lm).findFirstVisibleItemPosition();
-//        int top = c.getTop();
-//        return -top + firstVisible * c.getHeight();
-//    }
 
 }
