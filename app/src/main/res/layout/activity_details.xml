@@ -37,6 +37,7 @@
             android:background="@drawable/bg_circle"
             android:orientation="vertical"
             android:padding="2.5dp"
+            android:elevation="5dp"
             android:layout_marginTop="147dp"
             android:paddingStart="5dp"
             android:gravity="center">
