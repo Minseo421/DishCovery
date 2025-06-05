@@ -81,17 +81,14 @@ import java.util.function.Consumer;
         /** Search recipes by name (simple prefix search) */
         public void searchRecipes(@NonNull String queryText,
                                   @NonNull Consumer<List<Recipe>> callback) {
-            // Firestore prefix search: name >= queryText AND name < queryText + '\uf8ff'
+            // Firestore array-contains search for recipes where the name contains the queryText
             db.collection("recipes")
-                    .orderBy("name")
-                    .startAt(queryText)
-                    .endAt(queryText + '\uf8ff')
                     .get()
                     .addOnSuccessListener(querySnapshot -> {
                         List<Recipe> results = new ArrayList<>();
                         for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
                             Recipe r = doc.toObject(Recipe.class);
-                            if (r != null) {
+                            if (r != null && r.getName() != null && r.getName().toLowerCase().contains(queryText.toLowerCase())) {
                                 r.setId(doc.getId());
                                 results.add(r);
                             }
