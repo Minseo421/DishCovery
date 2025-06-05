@@ -28,14 +28,51 @@
             tools:background="@drawable/tteokbokki"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
+
+
+        <LinearLayout
+            android:id="@+id/like"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/bg_circle"
+            android:orientation="vertical"
+            android:padding="2.5dp"
+            android:elevation="5dp"
+            android:layout_marginTop="147dp"
+            android:paddingStart="5dp"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/imgLike"
+                android:layout_width="29dp"
+                android:layout_height="30dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginRight="2dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/empty_like" />
+
+        </LinearLayout>
+
     </androidx.cardview.widget.CardView>
+
+    <LinearLayout
+        android:id="@+id/imageIndicatorLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/cardPagerWrapper"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <LinearLayout
         android:id="@+id/recipeInfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="20dp"
         android:orientation="vertical"
         app:layout_constraintTop_toBottomOf="@id/cardPagerWrapper"
         app:layout_constraintStart_toStartOf="parent"
@@ -228,6 +265,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
         </androidx.cardview.widget.CardView>
+
+        <LinearLayout
+            android:id="@+id/fullscreenDotIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="32dp"/>
     </FrameLayout>
 
 
