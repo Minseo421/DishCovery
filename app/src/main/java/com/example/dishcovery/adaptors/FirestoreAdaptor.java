@@ -13,20 +13,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 
 import com.example.dishcovery.models.Category;
-import com.example.dishcovery.models.Recipe;
-import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.Query;
-import com.google.firebase.firestore.QuerySnapshot;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.function.Consumer;
 
     public class FirestoreAdaptor {
@@ -36,7 +26,7 @@ import java.util.function.Consumer;
         /** Load all categories from /categories */
         public void loadCategories(@NonNull Consumer<List<Category>> callback) {
             db.collection("categories")
-                    .orderBy("name", Query.Direction.ASCENDING) // optional: order by name
+                    .orderBy("name", Query.Direction.ASCENDING)
                     .get()
                     .addOnSuccessListener(querySnapshot -> {
                         List<Category> cats = new ArrayList<>();
@@ -178,8 +168,4 @@ import java.util.function.Consumer;
                     .document(recipeId)
                     .update("views", FieldValue.increment(1));
         }
-
-
-
-
     }
